@@ -1,0 +1,29 @@
+{
+  "name": "html-ui-studio",
+  "displayName": "HTML UI Studio",
+  "version": "1.2.0",
+  "description": "All-in-one HTML UI design workbench for Antigravity: interactive menu unifying 84 DESIGN.md brand presets, Impeccable design craft & slop detector, Chrome DevTools visual inspection MCP, and Vercel Web Design Guidelines audit.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "aaqqll",
+    "url": "https://github.com/aaqqll"
+  },
+  "homepage": "https://github.com/aaqqll/html-ui-studio",
+  "repository": "https://github.com/aaqqll/html-ui-studio",
+  "license": "MIT",
+  "keywords": [
+    "html",
+    "ui",
+    "design",
+    "frontend",
+    "impeccable",
+    "design-system",
+    "chrome-devtools",
+    "mcp-app"
+  ],
+  "suggestedPrompts": [
+    "打开 HTML UI Studio 菜单，让我点选风格或手动调用某一项设计工具",
+    "用 HTML UI Studio 一条龙新建一个高颜值单文件 HTML 阅读/精讲页面",
+    "用 HTML UI Studio 评审、精修并用浏览器截图验收我当前的 HTML 页面"
+  ]
+}

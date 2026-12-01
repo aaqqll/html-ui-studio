@@ -1,0 +1,9 @@
+node_modules/
+imported/
+release/
+.agy-install.json
+.agy-market-receipt.json
+.npm-install.lock/
+.DS_Store
+Thumbs.db
+*.log

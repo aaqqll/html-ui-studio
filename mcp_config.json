@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "devtools": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/launch-devtools.mjs",
+        "--no-usage-statistics"
+      ]
+    },
+    "studio": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/launch-studio.mjs"
+      ]
+    }
+  }
+}
