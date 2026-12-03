@@ -4,15 +4,15 @@ import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const entry = path.join(root, "app-src", "client.js");
 const templatePath = path.join(root, "app-src", "template.html");
 const distDir = path.join(root, "dist");
 const outHtml = path.join(distDir, "workbench.html");
+const outFloating = path.join(distDir, "floating-widget.js");
 
 fs.mkdirSync(distDir, { recursive: true });
 
-const result = esbuild.buildSync({
-  entryPoints: [entry],
+const mcpBundle = esbuild.buildSync({
+  entryPoints: [path.join(root, "app-src", "client.js")],
   bundle: true,
   write: false,
   format: "iife",
@@ -21,10 +21,21 @@ const result = esbuild.buildSync({
   minify: true,
 });
 
-const bundledJs = result.outputFiles[0].text;
 const tpl = fs.readFileSync(templatePath, "utf8");
-const safeJs = bundledJs.replace(/<\/script>/gi, "<\\/script>");
+const safeJs = mcpBundle.outputFiles[0].text.replace(/<\/script>/gi, "<\\/script>");
 const finalHtml = tpl.replace("/*__BUNDLE__*/", () => safeJs);
 fs.writeFileSync(outHtml, finalHtml, "utf8");
 
-console.log(`Built ${outHtml} (${(Buffer.byteLength(finalHtml, "utf8") / 1024).toFixed(1)} KB)`);
+esbuild.buildSync({
+  entryPoints: [path.join(root, "app-src", "floating-entry.js")],
+  bundle: true,
+  outfile: outFloating,
+  format: "iife",
+  platform: "browser",
+  target: "es2020",
+  minify: true,
+});
+
+console.log(
+  `Built ${outHtml} (${(Buffer.byteLength(finalHtml, "utf8") / 1024).toFixed(1)} KB) and ${outFloating} (${(fs.statSync(outFloating).size / 1024).toFixed(1)} KB)`
+);

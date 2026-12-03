@@ -20,7 +20,7 @@ const CATALOG = loadCatalog();
 
 const server = new McpServer({
   name: "html-ui-studio",
-  version: "1.2.0",
+  version: "1.3.0",
 });
 
 registerAppResource(

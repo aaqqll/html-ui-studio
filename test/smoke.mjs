@@ -25,6 +25,8 @@ assert.ok(mcpConfig.mcpServers?.studio);
 assert.ok(fs.existsSync(path.join(STUDIO_PATHS.skillDir, "SKILL.md")));
 assert.ok(fs.existsSync(STUDIO_PATHS.guidelinesFile));
 assert.ok(fs.existsSync(STUDIO_PATHS.workbenchHtml));
+assert.ok(fs.existsSync(path.join(root, "dist", "floating-widget.js")));
+assert.ok(fs.existsSync(path.join(root, "sidecars", "ui_studio", "sidecar.json")));
 
 const catalog = loadCatalog();
 assert.equal(catalog.length, 84, `Expected 84 DESIGN.md presets, got ${catalog.length}`);
@@ -38,6 +40,8 @@ for (const scriptRel of [
   "studio-core.mjs",
   "studio-server.mjs",
   "build-app.mjs",
+  "sidecars/ui_studio/cdp.mjs",
+  "sidecars/ui_studio/main.mjs",
   "scripts/ensure-deps.mjs",
   "scripts/launch-studio.mjs",
   "scripts/launch-devtools.mjs",
