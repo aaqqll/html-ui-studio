@@ -64,7 +64,6 @@ registerAppTool(
       ui: { resourceUri: APP_URI },
       "com.google.antigravity/ui": {
         entrypoints: [
-          { type: "aux_pane", title: "HTML UI Studio" },
           { type: "global", title: "HTML UI Studio" },
         ],
       },
