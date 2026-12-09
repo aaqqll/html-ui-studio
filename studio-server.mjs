@@ -11,16 +11,19 @@ import {
   STUDIO_PATHS,
   loadCatalog,
   previewPreset,
+  loadMotions,
+  previewMotion,
   openNativeFileDialog,
   resolveDroppedFile,
 } from "./studio-core.mjs";
 
 const APP_URI = "ui://html-ui-studio/workbench.html";
 const CATALOG = loadCatalog();
+const MOTIONS = loadMotions();
 
 const server = new McpServer({
   name: "html-ui-studio",
-  version: "1.3.0",
+  version: "1.4.0",
 });
 
 registerAppResource(
@@ -73,13 +76,14 @@ registerAppTool(
     content: [
       {
         type: "text",
-        text: `HTML UI Studio 交互面板已打开（共 ${CATALOG.length} 套 DESIGN.md 皮肤 + Impeccable + Chrome 体检 + Vercel 终审）。请在面板中点选并点击「发送到当前会话执行」或「附加到下条消息」。`,
+        text: `HTML UI Studio 交互面板已打开（共 ${CATALOG.length} 套 DESIGN.md 皮肤 + ${MOTIONS.length} 款 UI Moments 动效 + Impeccable + Chrome 体检 + Vercel 终审）。请在面板中点选并点击「发送到当前会话执行」或「附加到下条消息」。`,
       },
     ],
     structuredContent: {
       mode: args.mode || "create",
       targetFile: args.targetFile || "",
       catalog: CATALOG,
+      motions: MOTIONS,
     },
   })
 );
@@ -120,6 +124,47 @@ registerAppTool(
     }
     return {
       content: [{ type: "text", text: `Preview for ${brand}` }],
+      structuredContent: data,
+    };
+  }
+);
+
+registerAppTool(
+  server,
+  "get_motions",
+  {
+    title: "Get UI Moments Catalog",
+    description: "App-only tool returning all 54 UI Moments interactive controls and CSS loaders.",
+    inputSchema: z.object({}),
+    _meta: { ui: { visibility: ["app"] } },
+  },
+  async () => ({
+    content: [{ type: "text", text: `Loaded ${MOTIONS.length} UI Moments.` }],
+    structuredContent: { motions: MOTIONS },
+  })
+);
+
+registerAppTool(
+  server,
+  "preview_motion",
+  {
+    title: "Preview UI Moment",
+    description: "App-only tool returning source excerpt and live CSS/HTML snippet for a selected UI Moment.",
+    inputSchema: z.object({
+      id: z.string(),
+    }),
+    _meta: { ui: { visibility: ["app"] } },
+  },
+  async ({ id }) => {
+    const data = previewMotion(id);
+    if (!data) {
+      return {
+        isError: true,
+        content: [{ type: "text", text: `Unknown motion: ${id}` }],
+      };
+    }
+    return {
+      content: [{ type: "text", text: `Preview for motion ${id}` }],
       structuredContent: data,
     };
   }

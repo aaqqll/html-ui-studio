@@ -15,7 +15,7 @@ window.addEventListener("drop", (e) => {
   if (!e.defaultPrevented) e.preventDefault();
 });
 
-const app = new App({ name: "HTML UI Studio", version: "1.3.0" }, {});
+const app = new App({ name: "HTML UI Studio", version: "1.4.0" }, {});
 let workbench = null;
 
 function mountMcpApp() {
@@ -25,6 +25,10 @@ function mountMcpApp() {
     floating: false,
     previewPreset: async (brand) => {
       const res = await app.callServerTool({ name: "preview_preset", arguments: { brand } });
+      return res?.structuredContent || null;
+    },
+    previewMotion: async (id) => {
+      const res = await app.callServerTool({ name: "preview_motion", arguments: { id } });
       return res?.structuredContent || null;
     },
     pickFile: async () => {
@@ -63,9 +67,11 @@ app.ontoolinput = ({ arguments: args }) => {
 
 app.ontoolresult = (result) => {
   const sc = result?.structuredContent;
-  if (workbench && Array.isArray(sc?.catalog) && sc.catalog.length > 0) {
-    workbench.setState({ catalog: sc.catalog });
-  }
+  if (!workbench || !sc) return;
+  const patch = {};
+  if (Array.isArray(sc.catalog) && sc.catalog.length > 0) patch.catalog = sc.catalog;
+  if (Array.isArray(sc.motions) && sc.motions.length > 0) patch.motions = sc.motions;
+  if (Object.keys(patch).length) workbench.setState(patch);
 };
 
 app.onhostcontextchanged = (ctx) => {
@@ -81,10 +87,14 @@ async function boot() {
     workbench.setState({ connected: true, capabilities: caps });
 
     if (caps.serverTools) {
-      const res = await app.callServerTool({ name: "get_catalog", arguments: {} });
-      if (Array.isArray(res?.structuredContent?.catalog)) {
-        workbench.setState({ catalog: res.structuredContent.catalog });
-      }
+      const [catRes, motRes] = await Promise.all([
+        app.callServerTool({ name: "get_catalog", arguments: {} }),
+        app.callServerTool({ name: "get_motions", arguments: {} }),
+      ]);
+      const patch = {};
+      if (Array.isArray(catRes?.structuredContent?.catalog)) patch.catalog = catRes.structuredContent.catalog;
+      if (Array.isArray(motRes?.structuredContent?.motions)) patch.motions = motRes.structuredContent.motions;
+      if (Object.keys(patch).length) workbench.setState(patch);
     }
   } catch {
     // Fallback outside MCP host

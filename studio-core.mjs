@@ -15,6 +15,9 @@ export const STUDIO_PATHS = {
   impeccableDir: path.join(STUDIO_ROOT, "skills", "html-ui-studio", "impeccable"),
   impeccableCmd: path.join(STUDIO_ROOT, "skills", "html-ui-studio", "impeccable", "scripts", "impeccable.cmd"),
   guidelinesFile: path.join(STUDIO_ROOT, "skills", "html-ui-studio", "guidelines", "references", "command.md"),
+  uiMomentsDir: path.join(STUDIO_ROOT, "skills", "html-ui-studio", "ui-moments"),
+  uiMomentsCatalog: path.join(STUDIO_ROOT, "skills", "html-ui-studio", "ui-moments", "catalog.json"),
+  uiMomentsOriginalsDir: path.join(STUDIO_ROOT, "skills", "html-ui-studio", "ui-moments", "originals"),
   chromeDevtoolsMcpBin: path.join(
     STUDIO_ROOT,
     "node_modules",
@@ -163,6 +166,108 @@ export function previewPreset(brand) {
     label: meta.label,
     swatches,
     excerpt,
+  };
+}
+
+export const FEATURED_MOTION_IDS = [
+  "copy-morph",
+  "leaf-tabs",
+  "stroke-checklist",
+  "ink-switch",
+  "download-ring",
+  "like-burst",
+  "paper-fold",
+  "tide-ring",
+];
+
+let cachedMotionsRaw = null;
+
+function loadMotionsRaw({ force = false } = {}) {
+  if (cachedMotionsRaw && !force) return cachedMotionsRaw;
+  if (!fs.existsSync(STUDIO_PATHS.uiMomentsCatalog)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(STUDIO_PATHS.uiMomentsCatalog, "utf8"));
+    cachedMotionsRaw = Array.isArray(parsed) ? parsed : [];
+  } catch {
+    cachedMotionsRaw = [];
+  }
+  return cachedMotionsRaw;
+}
+
+export function loadMotions({ force = false } = {}) {
+  return loadMotionsRaw({ force }).map((m) => ({
+    id: m.id,
+    kind: m.kind,
+    category: m.category,
+    title: m.title,
+    en: m.en,
+    type: m.type,
+    summaryZh: m.summaryZh,
+    tags: m.tags || [],
+    sourceFile: m.sourceFile,
+    featured: FEATURED_MOTION_IDS.includes(m.id),
+    ...(m.kind === "loader"
+      ? {
+          className: m.className,
+          defaults: m.defaults,
+          darkColor: m.darkColor,
+        }
+      : { page: m.page }),
+  }));
+}
+
+export function previewMotion(id) {
+  const rawList = loadMotionsRaw();
+  const item = rawList.find((m) => m.id === id);
+  if (!item) return null;
+
+  if (item.kind === "loader") {
+    const size = item.defaults?.size ?? 72;
+    const color = item.defaults?.color ?? "#cc785c";
+    const speed = item.defaults?.speed ?? 1.6;
+    const partsHtml = (item.parts || []).map((p) => `<span class="${p}"></span>`).join("");
+    const htmlSnippet = `<style>\n${item.css}\n</style>\n<span class="${item.className}" style="--size:${size}px;--color:${color};--period:${speed}s">${partsHtml}</span>`;
+    return {
+      id: item.id,
+      kind: "loader",
+      title: item.title,
+      en: item.en,
+      type: item.type,
+      summaryZh: item.summaryZh,
+      sourceFile: item.sourceFile,
+      className: item.className,
+      parts: item.parts || [],
+      defaults: item.defaults || { size, color, speed },
+      darkColor: item.darkColor || "#e4e4e7",
+      css: item.css,
+      excerpt: htmlSnippet.slice(0, 1400),
+      htmlSnippet,
+    };
+  }
+
+  const htmlPath = path.join(STUDIO_PATHS.uiMomentsOriginalsDir, `${item.page || "index"}.html`);
+  let snippet = "";
+  let usesHelper = false;
+  if (fs.existsSync(htmlPath)) {
+    const html = fs.readFileSync(htmlPath, "utf8");
+    usesHelper = html.includes("interaction.mjs");
+    const escapedId = item.id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`<section[^>]*\\bid=["']${escapedId}["'][\\s\\S]*?<\\/section>`, "i");
+    const m = html.match(re);
+    if (m) snippet = m[0].trim();
+  }
+  return {
+    id: item.id,
+    kind: "control",
+    title: item.title,
+    en: item.en,
+    type: item.type,
+    summaryZh: item.summaryZh,
+    notesZh: item.notesZh || [],
+    sourceFile: `${item.sourceFile}#${item.id}`,
+    usesHelper,
+    excerpt: snippet ? snippet.slice(0, 1400) : `源文件：${item.sourceFile}#${item.id}`,
+    htmlSnippet: snippet,
   };
 }
 

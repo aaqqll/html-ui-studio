@@ -46,6 +46,18 @@ export const CAT_LABELS = {
   commerce: "消费/其他",
 };
 
+export const MOTION_CAT_LABELS = {
+  featured: "精选推荐",
+  all: "全部 (54)",
+  actions: "操作反馈",
+  core: "基础控件",
+  inputs: "表单输入",
+  gestures: "手势物理",
+  visual: "图形交互",
+  color: "多彩控件",
+  loaders: "加载动效 (18)",
+};
+
 export const STUDIO_CSS = `
 :host, :root {
   --bg: var(--color-background-primary, var(--card, #ffffff));
@@ -320,6 +332,18 @@ button, input { font-family: inherit; }
   margin: 0; white-space: pre-wrap; font-size: 10.5px; color: var(--text-2);
   max-height: 120px; overflow-y: auto; font-family: ui-monospace, Consolas, monospace;
 }
+.motion-stage {
+  display: grid; place-items: center; min-height: 92px; padding: 12px;
+  border-radius: 8px; background: var(--bg); border: 1px solid var(--border-2);
+}
+.motion-meta-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 10.5px; color: var(--text-3);
+}
+.motion-notes {
+  margin: 0; padding-left: 16px; font-size: 11px; color: var(--text-2);
+}
+.quick-motion-pills { display: flex; flex-wrap: wrap; gap: 5px; }
 .chip-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
@@ -436,6 +460,13 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
     useImpeccableRead: true,
     useVercel: true,
     catalog: Array.isArray(adapter.initialCatalog) ? adapter.initialCatalog : [],
+    motions: Array.isArray(adapter.initialMotions) ? adapter.initialMotions : [],
+    selectedMotions: new Set(),
+    motionSearch: "",
+    motionCat: "featured",
+    activeMotionId: "copy-morph",
+    motionPreview: null,
+    motionPreviewLoading: false,
     previewData: null,
     previewLoading: false,
     capabilities: adapter.capabilities || {},
@@ -478,6 +509,14 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
     const chromeList = CHROME_CHECKS.filter((c) => state.chromeChecks.has(c.id))
       .map((c) => c.label)
       .join("、");
+    const chosenMotions = [...state.selectedMotions]
+      .map((id) => state.motions.find((m) => m.id === id) || { id, title: id, sourceFile: `ui-moments` })
+      .filter(Boolean);
+    const motionInstruction = chosenMotions.length
+      ? `融入 UI Moments 动效：${chosenMotions
+          .map((m) => `${m.title}（${m.id}，源码 ${m.sourceFile}${m.kind === "control" ? `#${m.id}` : ""}）`)
+          .join("、")}，提取对应 HTML/CSS/JS（含需要的 interaction.mjs 物理辅助）并统一配色变量与 prefers-reduced-motion。`
+      : "";
 
     if (state.mode === "create") {
       const steps = [
@@ -488,6 +527,9 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
           : `2. 设计工艺：遵循 impeccable 的 craft-floor.md，保证精致排版与零 AI 味。`,
       ];
       let n = 3;
+      if (motionInstruction) {
+        steps.push(`${n++}. 交互动效：${motionInstruction}`);
+      }
       if (state.useChrome) {
         steps.push(`${n++}. 视觉体检：用 Chrome DevTools MCP 打开生成的 HTML，检查${chromeList || "桌面/手机与深浅模式"}并截图验收，发现问题直接修复。`);
       }
@@ -504,6 +546,9 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
         `1. 运行 Impeccable 专项精修：${cmdStr}（编辑前读取 craft-floor.md 及对应剧本）。`,
       ];
       let n = 2;
+      if (motionInstruction) {
+        lines.push(`${n++}. 交互动效增强：${motionInstruction}`);
+      }
       if (state.useChrome) {
         lines.push(`${n++}. 用 Chrome DevTools MCP 打开页面，检查${chromeList || "桌面/手机与深浅模式"}并截图验证改动效果。`);
       }
@@ -517,6 +562,9 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
       const lines = [
         `请使用 html-ui-studio 技能，保留${targetRef}的全部内容、DOM 结构与交互功能，将其视觉风格完整切换为 design-presets/${preset}/DESIGN.md（同时做好浅色/深色模式与中文阅读排版适配）。`,
       ];
+      if (motionInstruction) {
+        lines.push(`同时${motionInstruction}`);
+      }
       if (state.useChrome) {
         lines.push(`换肤完成后，用 Chrome DevTools MCP 检查${chromeList || "桌面/手机与深浅模式"}并截图验收。`);
       }
@@ -528,6 +576,16 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
 
     if (state.manualTool === "presets") {
       return `请使用 html-ui-studio 技能的皮肤库，读取 design-presets/${preset}/DESIGN.md，将这套设计语言（配色 Token、字体层级、边框与表面对比度）应用到${targetRef}。`;
+    }
+    if (state.manualTool === "motions") {
+      if (chosenMotions.length) {
+        return `请使用 html-ui-studio 技能中的 UI Moments 动效库，为${targetRef}${motionInstruction}`;
+      }
+      const active = state.motions.find((m) => m.id === state.activeMotionId);
+      if (active) {
+        return `请使用 html-ui-studio 技能中的 UI Moments 动效库，读取 ${active.sourceFile}${active.kind === "control" ? `#${active.id}` : ""}，把「${active.title}（${active.id}）」动效自然融入到${targetRef}中，并适配当前页面的深浅色变量与 prefers-reduced-motion。`;
+      }
+      return `请使用 html-ui-studio 技能中的 UI Moments 动效库（ui-moments/），为${targetRef}挑选并融入 1–2 个克制的高质感交互动效（优先匹配页面语义，适配深浅模式与 prefers-reduced-motion）。`;
     }
     if (state.manualTool === "impeccable") {
       const cmdStr = cmds.length ? cmds.join("、") : "critique";
@@ -645,6 +703,136 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
     `;
   }
 
+  function renderQuickMotionBar() {
+    if (!state.motions.length) return "";
+    const featured = state.motions.filter((m) => m.featured);
+    const extras = [...state.selectedMotions]
+      .filter((id) => !featured.some((m) => m.id === id))
+      .map((id) => state.motions.find((m) => m.id === id))
+      .filter(Boolean);
+    const list = [...featured, ...extras];
+    return `
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">UI Moments 动效点缀 <span class="badge">${state.selectedMotions.size ? `已选 ${state.selectedMotions.size}` : "可选 · 54 款"}</span></span>
+          <button class="link-btn" data-action="browse-all-motions">浏览全部 54 款 →</button>
+        </div>
+        <div class="quick-motion-pills">
+          ${list
+            .map((m) => {
+              const on = state.selectedMotions.has(m.id);
+              return `<button class="pill ${on ? "active" : ""}" data-action="toggle-motion" data-motion="${escapeHtml(m.id)}" title="${escapeHtml(m.summaryZh || m.en)}">${on ? "✓ " : ""}${escapeHtml(m.title)}</button>`;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMotionPicker() {
+    const q = state.motionSearch.trim().toLowerCase();
+    const items = state.motions.filter((m) => {
+      if (q) {
+        return (
+          m.id.toLowerCase().includes(q) ||
+          (m.title || "").toLowerCase().includes(q) ||
+          (m.en || "").toLowerCase().includes(q) ||
+          (m.summaryZh || "").toLowerCase().includes(q) ||
+          (m.type || "").toLowerCase().includes(q) ||
+          (m.tags || []).some((t) => t.toLowerCase().includes(q))
+        );
+      }
+      if (state.motionCat === "all") return true;
+      if (state.motionCat === "featured") return Boolean(m.featured);
+      return m.category === state.motionCat;
+    });
+
+    const activeMeta =
+      state.motions.find((m) => m.id === state.activeMotionId) ||
+      items[0] ||
+      state.motions[0] ||
+      null;
+
+    let previewHtml = "";
+    if (state.motionPreview && activeMeta && state.motionPreview.id === activeMeta.id) {
+      const mp = state.motionPreview;
+      const isLoader = mp.kind === "loader";
+      const liveStage = isLoader
+        ? `<div class="motion-stage"><style>${mp.css}</style><span class="${escapeHtml(mp.className)}" style="--size:56px;--color:var(--accent, #cc785c);--period:${escapeHtml(mp.defaults?.speed ?? 1.6)}s">${(mp.parts || []).map((p) => `<span class="${escapeHtml(p)}"></span>`).join("")}</span></div>`
+        : "";
+      const notesHtml =
+        mp.notesZh && mp.notesZh.length
+          ? `<ul class="motion-notes">${mp.notesZh.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>`
+          : "";
+      previewHtml = `
+        <div class="preview-drawer">
+          <div class="preview-head">
+            <strong>${escapeHtml(mp.title)} · ${escapeHtml(mp.en)}</strong>
+            <div style="display:flex;align-items:center;gap:6px">
+              ${mp.htmlSnippet ? `<button class="link-btn" data-action="copy-motion-code">复制代码</button>` : ""}
+              <button class="icon-close" data-action="close-motion-preview">×</button>
+            </div>
+          </div>
+          ${liveStage}
+          <div class="motion-meta-row">
+            <span>源文件：<code>${escapeHtml(mp.sourceFile)}</code></span>
+            <span>${isLoader ? "纯 CSS 加载动效" : mp.usesHelper ? "含 interaction.mjs 物理辅助" : "纯 HTML/CSS/JS"}</span>
+          </div>
+          ${notesHtml}
+          <pre class="preview-text">${escapeHtml(mp.excerpt || "")}</pre>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="section">
+        <div class="section-head">
+          <span class="section-title">UI Moments 动效图鉴 <span class="badge">${state.motions.length || 54} 款 · 已选 ${state.selectedMotions.size}</span></span>
+          <div style="display:flex;gap:8px;align-items:center">
+            ${state.selectedMotions.size ? `<button class="link-btn" data-action="clear-motions">清空</button>` : ""}
+            ${
+              activeMeta
+                ? `<button class="link-btn" data-action="preview-motion" data-motion="${escapeHtml(activeMeta.id)}">${state.motionPreviewLoading ? "读取中..." : `预览 ${escapeHtml(activeMeta.title)}`}</button>`
+                : ""
+            }
+          </div>
+        </div>
+        <div class="search-row">
+          <input id="motion-search" class="input input-sm" type="text" placeholder="搜索 54 款动效（如 复制、开关、旋钮、水滴、纸飞机、加载...）" value="${escapeHtml(state.motionSearch)}" />
+        </div>
+        <div class="cat-pills">
+          ${Object.entries(MOTION_CAT_LABELS)
+            .map(
+              ([k, lbl]) =>
+                `<button class="pill ${state.motionCat === k ? "active" : ""}" data-action="set-motion-cat" data-cat="${k}">${escapeHtml(lbl)}</button>`
+            )
+            .join("")}
+        </div>
+        <div class="preset-grid">
+          ${
+            items.length
+              ? items
+                  .map((m) => {
+                    const on = state.selectedMotions.has(m.id);
+                    return `
+                      <button class="preset-card ${on ? "selected" : ""}" data-action="toggle-motion" data-motion="${escapeHtml(m.id)}">
+                        <div class="preset-top">
+                          <span class="preset-name">${on ? "✓ " : ""}${escapeHtml(m.title)}</span>
+                          <span class="badge">${escapeHtml(m.kind === "loader" ? "CSS加载" : m.type)}</span>
+                        </div>
+                        <div class="preset-tag">${escapeHtml(m.en)} · ${escapeHtml(m.id)}</div>
+                        <div class="preset-desc">${escapeHtml(m.summaryZh || "")}</div>
+                      </button>`;
+                  })
+                  .join("")
+              : `<div class="empty">没有匹配的动效，换个关键词试试</div>`
+          }
+        </div>
+        ${previewHtml}
+      </div>
+    `;
+  }
+
   function renderImpeccablePicker() {
     return `
       <div class="section">
@@ -739,11 +927,11 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
 
     let bodyHtml = "";
     if (state.mode === "create") {
-      bodyHtml = renderPresetPicker() + renderWorkflowToggles(true);
+      bodyHtml = renderPresetPicker() + renderQuickMotionBar() + renderWorkflowToggles(true);
     } else if (state.mode === "refine") {
-      bodyHtml = renderImpeccablePicker() + renderWorkflowToggles(false);
+      bodyHtml = renderImpeccablePicker() + renderQuickMotionBar() + renderWorkflowToggles(false);
     } else if (state.mode === "reskin") {
-      bodyHtml = renderPresetPicker() + renderWorkflowToggles(false);
+      bodyHtml = renderPresetPicker() + renderQuickMotionBar() + renderWorkflowToggles(false);
     } else {
       bodyHtml = `
         <div class="section">
@@ -752,6 +940,10 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
             <button class="tool-card ${state.manualTool === "presets" ? "selected" : ""}" data-action="set-manual" data-tool="presets">
               <div class="tool-title">🎨 皮肤库</div>
               <div class="tool-sub">84 套 DESIGN.md</div>
+            </button>
+            <button class="tool-card ${state.manualTool === "motions" ? "selected" : ""}" data-action="set-manual" data-tool="motions">
+              <div class="tool-title">🎞️ UI Moments 动效</div>
+              <div class="tool-sub">54 款交互与加载动效</div>
             </button>
             <button class="tool-card ${state.manualTool === "impeccable" ? "selected" : ""}" data-action="set-manual" data-tool="impeccable">
               <div class="tool-title">✨ Impeccable</div>
@@ -768,6 +960,7 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
           </div>
         </div>
         ${state.manualTool === "presets" ? renderPresetPicker() : ""}
+        ${state.manualTool === "motions" ? renderMotionPicker() : ""}
         ${state.manualTool === "impeccable" ? renderImpeccablePicker() : ""}
         ${state.manualTool === "chrome" ? renderChromeOptions() : ""}
         ${
@@ -792,7 +985,7 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
             <span class="brand-mark">UI</span>
             <div>
               <div class="brand-name">HTML UI Studio</div>
-              <div class="brand-sub">${adapter.floating ? "置顶悬浮窗 · 选好一键复制/填入" : "点选即用 · 84皮肤 · Impeccable · Chrome · Vercel"}</div>
+              <div class="brand-sub">${adapter.floating ? "置顶悬浮窗 · 选好一键复制/填入" : "点选即用 · 84皮肤 · 54动效 · Impeccable · Chrome · Vercel"}</div>
             </div>
           </div>
           ${topControls}
@@ -903,6 +1096,20 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
         state.presetSearch = e.target.value;
         render();
         const next = mountEl.querySelector("#preset-search");
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+    }
+
+    const motionSearchInput = mountEl.querySelector("#motion-search");
+    if (motionSearchInput) {
+      motionSearchInput.addEventListener("input", (e) => {
+        const pos = e.target.selectionStart;
+        state.motionSearch = e.target.value;
+        render();
+        const next = mountEl.querySelector("#motion-search");
         if (next) {
           next.focus();
           next.setSelectionRange(pos, pos);
@@ -1067,6 +1274,46 @@ export function createStudioWorkbench(mountEl, adapter = {}) {
     } else if (action === "select-preset") {
       state.selectedPreset = btn.dataset.brand;
       render();
+    } else if (action === "browse-all-motions") {
+      state.mode = "manual";
+      state.manualTool = "motions";
+      state.motionCat = "all";
+      render();
+    } else if (action === "set-motion-cat") {
+      state.motionCat = btn.dataset.cat;
+      render();
+    } else if (action === "toggle-motion") {
+      const id = btn.dataset.motion;
+      if (state.selectedMotions.has(id)) state.selectedMotions.delete(id);
+      else state.selectedMotions.add(id);
+      state.activeMotionId = id;
+      render();
+    } else if (action === "clear-motions") {
+      state.selectedMotions.clear();
+      render();
+    } else if (action === "close-motion-preview") {
+      state.motionPreview = null;
+      render();
+    } else if (action === "copy-motion-code") {
+      const code = state.motionPreview?.htmlSnippet || state.motionPreview?.excerpt || "";
+      if (code) {
+        await copyToClipboard(code);
+        showToast("已复制动效代码片段到剪贴板");
+      }
+    } else if (action === "preview-motion") {
+      const id = btn.dataset.motion;
+      if (!adapter.previewMotion) return;
+      state.activeMotionId = id;
+      state.motionPreviewLoading = true;
+      render();
+      try {
+        state.motionPreview = await adapter.previewMotion(id);
+      } catch (err) {
+        showToast("动效预览加载失败：" + (err?.message || err));
+      } finally {
+        state.motionPreviewLoading = false;
+        render();
+      }
     } else if (action === "toggle-cmd") {
       const cmd = btn.dataset.cmd;
       if (state.selectedCmds.has(cmd)) state.selectedCmds.delete(cmd);

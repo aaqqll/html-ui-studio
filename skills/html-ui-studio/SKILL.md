@@ -1,27 +1,29 @@
 ---
 name: html-ui-studio
 description: >-
-  All-in-one HTML & frontend UI design studio combining 4 tools behind one
+  All-in-one HTML & frontend UI design studio combining 5 tools behind one
   easy interactive menu: (1) 84 curated DESIGN.md brand style presets
-  (Claude, Mintlify, Notion, Linear, Stripe, Apple, etc.), (2) Impeccable
+  (Claude, Mintlify, Notion, Linear, Stripe, Apple, etc.), (2) 54 UI Moments
+  zero-dependency interactive motion controls & CSS loaders, (3) Impeccable
   design craft playbooks & local slop detector (critique, polish, typeset,
-  layout, quieter, bolder, adapt, harden, audit), (3) Chrome DevTools MCP
-  live browser screenshot & layout inspection, and (4) Vercel Web Design
+  layout, quieter, bolder, adapt, harden, audit), (4) Chrome DevTools MCP
+  live browser screenshot & layout inspection, and (5) Vercel Web Design
   Guidelines final UX/a11y audit. Use whenever the user invokes
   /html-ui-studio, asks to open the UI design menu, wants to build or
   beautify an HTML page (reading guides, notes, study/exam pages, docs,
-  dashboards, landing pages), or wants to manually pick any of these 4 UI
-  tools.
+  dashboards, landing pages), add tactile micro-interactions/animations, or
+  manually pick any of these 5 UI tools.
 ---
 
 # HTML UI Studio
 
-Unified workbench bundling 4 UI enhancement capabilities under one entry point so the user never has to memorize individual tool names or commands:
+Unified workbench bundling 5 UI enhancement capabilities under one entry point so the user never has to memorize individual tool names or commands:
 
 1. **设计皮肤库 (`design-presets/`)** — 84 curated `DESIGN.md` brand systems from `VoltAgent/awesome-design-md`.
-2. **设计精修与检测 (`impeccable/`)** — Full Impeccable v4.12.1 playbooks (`reference/*.md`) + Windows detector engine (`scripts/impeccable.cmd`).
-3. **浏览器视觉体检 (`html-ui-studio_devtools` MCP)** — Chrome DevTools MCP for desktop/mobile & light/dark screenshots, computed CSS, overflow, and console checks.
-4. **体验终审清单 (`guidelines/`)** — Vercel Web Interface Guidelines (`references/command.md`, 100+ UX/a11y/interaction rules).
+2. **UI Moments 动效图鉴 (`ui-moments/`)** — 54 original MIT-licensed zero-dependency HTML/CSS/JS micro-interactions (36 tactile controls + 18 pure-CSS loaders from `guanmo-ai/ui-moments`).
+3. **设计精修与检测 (`impeccable/`)** — Full Impeccable v4.12.1 playbooks (`reference/*.md`) + Windows detector engine (`scripts/impeccable.cmd`).
+4. **浏览器视觉体检 (`html-ui-studio_devtools` MCP)** — Chrome DevTools MCP for desktop/mobile & light/dark screenshots, computed CSS, overflow, and console checks.
+5. **体验终审清单 (`guidelines/`)** — Vercel Web Interface Guidelines (`references/command.md`, 100+ UX/a11y/interaction rules).
 
 All relative paths below are resolved from `<skill-base-dir>` (the folder containing this `SKILL.md`).
 
@@ -39,7 +41,7 @@ Works across Antigravity (AGY), DeepSeek Harness (DSH), and other Agent Skills-c
     1. `(Recommended) 一条龙新建高颜值 HTML（选皮肤 → 写页面 → 截图查错 → 精修终审）`
     2. `给现有 HTML 升级美化（保留原风格，挑刺 + 精修 + 截图验收）`
     3. `给现有 HTML 换一套大厂设计皮肤（保留内容，重做视觉风格）`
-    4. `手动单用某一项工具（选皮肤 / Impeccable 专项精修 / Chrome 截图检查 / Vercel 质检）`
+    4. `手动单用某一项工具（选皮肤 / UI Moments 动效 / Impeccable 专项精修 / Chrome 截图检查 / Vercel 质检）`
 
 - **Clear direct intent** (e.g. user already specifies "用 claude 风格新建", "帮我精修 index.html", "截图检查一下", "跑一下质检"):
   Skip the top-level menu and go straight to the matching workflow below.
@@ -93,9 +95,10 @@ When the user picks manual mode without naming the exact tool, call `ask_questio
 - Question: `想手动使用哪一项工具？`
 - Options:
   1. `【皮肤库】浏览/应用 84 套大厂 DESIGN.md 预设`
-  2. `【Impeccable】运行专项设计指令（挑刺/排版/布局/精修/调浓淡/手机适配/防溢出/AI味检测）`
-  3. `【Chrome 浏览器】打开页面做桌面+手机、深浅模式截图与布局检查`
-  4. `【Vercel 质检】按 100+ 条 Web Design Guidelines 做体验与无障碍终审`
+  2. `【UI Moments 动效】挑选/融入 54 款原生微交互控件与纯 CSS 加载动效`
+  3. `【Impeccable】运行专项设计指令（挑刺/排版/布局/精修/调浓淡/手机适配/防溢出/AI味检测）`
+  4. `【Chrome 浏览器】打开页面做桌面+手机、深浅模式截图与布局检查`
+  5. `【Vercel 质检】按 100+ 条 Web Design Guidelines 做体验与无障碍终审`
 
 ### Tool 1: 84 套 DESIGN.md 皮肤库 (`design-presets/<brand>/DESIGN.md`)
 - Read ONLY the single chosen `design-presets/<brand>/DESIGN.md`.
@@ -139,3 +142,20 @@ Execution rules for Impeccable:
 - Read `guidelines/references/command.md` completely (do not fetch from the network).
 - Audit the target HTML/CSS/JS files against every applicable rule (focus states, keyboard navigation, contrast, dark mode, forms, motion, typography, responsive details).
 - Report concise `file:line` findings and fix them when requested.
+
+### Tool 5: UI Moments 动效与微交互图鉴 (`ui-moments/`, MIT by `guanmo-ai/ui-moments`)
+Use when the user asks to add tactile micro-interactions, spring physics, interactive controls, or pure-CSS loaders to an HTML page (either standalone or paired with Workflow A/B/C):
+- **36 Original Vanilla Controls (`ui-moments/originals/<page>.html#<id>`)** — plus shared spring/drag helper `ui-moments/originals/interaction.mjs` & `interaction.css`:
+  - **基础控件 (`originals/index.html`)**: `ink-switch` (墨滴开关), `detent-dial` (刻度旋钮), `hold-confirm` (长按确认), `odometer-stepper` (滚轮步进器), `leaf-tabs` (翻页标签), `tide-progress` (潮汐进度)
+  - **操作反馈 (`originals/actions.html`)**: `copy-morph` (复制按钮), `like-burst` (点赞爆发), `paper-plane` (纸飞机发送), `download-ring` (下载进度环), `code-shake` (验证码输入), `bell-toggle` (通知铃)
+  - **表单输入 (`originals/inputs.html`)**: `stroke-checklist` (划线清单), `pebble-rating` (石子评分), `notch-slider` (档位滑块), `strength-meter` (密码强度), `chip-input` (标签输入), `plan-picker` (方案卡片)
+  - **手势与物理 (`originals/gestures.html`)**: `swipe-confirm` (滑动确认), `pull-refresh` (下拉刷新), `elastic-string` (弹弦), `domino-row` (多米诺), `rocker-switch` (翘板开关), `scrub-wave` (波形拖动), `snap-grid` (吸附网格), `radial-menu` (扇形菜单), `step-track` (步骤条), `breath-orb` (呼吸球)
+  - **图形交互 (`originals/visual.html`)**: `magnet-grid` (磁吸点阵), `jelly-pad` (果冻方块), `merge-drops` (融合水滴), `ripple-pad` (涟漪画板), `bloom-toggle` (花朵开关)
+  - **多彩控件 (`originals/color.html`)**: `hue-orbit` (色轮), `pull-cord` (拉绳灯), `flip-coin` (抛硬币)
+- **18 Original Pure-CSS Loaders (`ui-moments/loaders/originals.mjs` & `motifs.mjs`)**:
+  - `paper-fold` (纸张折叠), `signal-return` (信号回转), `tide-ring` (潮环), `stack-blocks` (叠块), `metronome-dot` (节拍弹跳), `rising-words` (浮字), `dot-field` (点阵波), `sand-turn` (翻转沙漏), `draft-card` (文稿骨架), `clock-hands` (时针), `orbit-pair` (双星绕行), `level-bars` (电平), `square-lap` (绕方), `pendulum` (摆锤), `nested-squares` (回字), `gap-ring` (缺环), `pixel-snake` (方阵蛇), `flip-tile` (翻块) — full exact IDs & CSS live in `ui-moments/catalog.json`.
+- **Integration Rules**:
+  1. Read ONLY the specific source file(s) needed (e.g. `ui-moments/originals/actions.html` for `copy-morph`, or `ui-moments/catalog.json` / `ui-moments/loaders/*.mjs` for a loader) — never bulk-read all HTML files.
+  2. Extract the self-contained HTML markup, CSS, and JS logic (inlining only the needed `rubberBand` / `springValue` / `bindDrag` functions from `ui-moments/originals/interaction.mjs` if that control uses them).
+  3. Harmonize colors, radii, borders, and typography with the target page's `:root` & `[data-theme="dark"]` design tokens (do not leave hardcoded monochrome demo colors clashing with the page).
+  4. Preserve keyboard accessibility (`Space`/`Enter`/Arrow keys, `aria-live`, `aria-pressed`) and `@media (prefers-reduced-motion: reduce)` fallbacks.

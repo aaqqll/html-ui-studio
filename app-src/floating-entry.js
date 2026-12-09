@@ -1,6 +1,6 @@
 import { STUDIO_CSS, createStudioWorkbench } from "./studio-ui.js";
 
-const RUNTIME_REV = "1.3.0-1";
+const RUNTIME_REV = "1.4.0-1";
 
 function detectDarkTheme() {
   try {
@@ -134,7 +134,7 @@ function insertTextIntoComposer(text, ownPanel) {
 }
 
 export function installHtmlUiStudio(initial = {}) {
-  const version = String(initial.version || "1.3.0");
+  const version = String(initial.version || "1.4.0");
   if (
     globalThis.__agyHtmlUiStudio?.version === version &&
     globalThis.__agyHtmlUiStudio?.rev === RUNTIME_REV
@@ -155,7 +155,7 @@ export function installHtmlUiStudio(initial = {}) {
   button.type = "button";
   button.id = "agy-html-ui-studio-button";
   button.textContent = "UI Studio";
-  button.title = "HTML UI Studio（84 套大厂皮肤 · Impeccable · Chrome · Vercel）";
+  button.title = "HTML UI Studio（84 套大厂皮肤 · 54 款 UI Moments 动效 · Impeccable · Chrome · Vercel）";
   button.setAttribute("aria-label", "打开 HTML UI Studio 悬浮窗");
   button.style.cssText =
     "position:fixed;right:16px;bottom:116px;z-index:2147483645;border:1px solid var(--border,rgba(128,128,128,.3));border-radius:999px;padding:8px 13px;background:var(--card,#242424);color:var(--foreground,#eee);box-shadow:0 8px 28px rgba(0,0,0,.22);font:600 12px/1.2 system-ui,-apple-system,'Microsoft YaHei',sans-serif;cursor:pointer;opacity:.76;transition:opacity .15s,transform .15s;";
@@ -241,7 +241,9 @@ export function installHtmlUiStudio(initial = {}) {
       floating: true,
       wide: wideMode,
       initialCatalog: Array.isArray(initial.catalog) ? initial.catalog : [],
+      initialMotions: Array.isArray(initial.motions) ? initial.motions : [],
       previewPreset: (brand) => rpc("previewPreset", { brand }),
+      previewMotion: (id) => rpc("previewMotion", { id }),
       pickFile: () => rpc("pickFile", {}),
       resolveDroppedFile: (args) => rpc("resolveDroppedFile", args),
       insertPrompt: (text) => insertTextIntoComposer(text, host),
@@ -301,7 +303,7 @@ export function installHtmlUiStudio(initial = {}) {
   return true;
 }
 
-export function mountSidecarWebUi(rootEl, { catalog = [], apiCall }) {
+export function mountSidecarWebUi(rootEl, { catalog = [], motions = [], apiCall }) {
   const styleEl = document.createElement("style");
   styleEl.textContent = STUDIO_CSS + "\nhtml,body{margin:0;height:100%;}";
   document.head.appendChild(styleEl);
@@ -309,7 +311,9 @@ export function mountSidecarWebUi(rootEl, { catalog = [], apiCall }) {
     floating: false,
     connected: true,
     initialCatalog: catalog,
+    initialMotions: motions,
     previewPreset: (brand) => apiCall("/api/preview", { brand }),
+    previewMotion: (id) => apiCall("/api/preview-motion", { id }),
     pickFile: () => apiCall("/api/pick-file", {}),
     resolveDroppedFile: (args) => apiCall("/api/resolve-drop", args),
   });

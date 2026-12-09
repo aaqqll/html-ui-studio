@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import {
   loadCatalog,
   previewPreset,
+  loadMotions,
+  previewMotion,
   openNativeFileDialog,
   resolveDroppedFile,
 } from "../../studio-core.mjs";
@@ -16,16 +18,18 @@ const ROOT = resolve(HERE, "../..");
 const VERSION = JSON.parse(readFileSync(join(ROOT, "plugin.json"), "utf8")).version;
 const FLOATING_WIDGET_JS = readFileSync(join(ROOT, "dist", "floating-widget.js"), "utf8");
 const CATALOG = loadCatalog();
+const MOTIONS = loadMotions();
 
 export function runtimeSource(origin = "") {
-  const payload = JSON.stringify({ version: VERSION, catalog: CATALOG });
+  const payload = JSON.stringify({ version: VERSION, catalog: CATALOG, motions: MOTIONS });
   return `(()=>{if(window!==window.top||(${JSON.stringify(Boolean(origin))}&&location.origin!==${JSON.stringify(origin)}))return;if(globalThis.__agyHtmlUiStudioBootPending)return;globalThis.__agyHtmlUiStudioBootPending=true;const boot=()=>{if(!document.head||!document.body){setTimeout(boot,100);return;}try{${FLOATING_WIDGET_JS}\nglobalThis.installHtmlUiStudio(${payload});}catch(err){console.error('[html-ui-studio]',err);}finally{delete globalThis.__agyHtmlUiStudioBootPending;}};boot();})();`;
 }
 
 function pageHtml() {
   const payload = JSON.stringify(CATALOG);
+  const motionsPayload = JSON.stringify(MOTIONS);
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTML UI Studio</title><script src="/preload.js"></script></head><body style="margin:0;height:100vh"><div id="app" style="height:100%">正在加载 HTML UI Studio…</div><script src="/floating-widget.js"></script><script>
-  (()=>{const token=new URLSearchParams(location.search).get('token')||'';const headers=()=>({'Content-Type':'application/json',...(token?{'x-sidecar-token':token}:{})});const apiCall=async(path,body)=>{const r=await fetch(path,{method:'POST',headers:headers(),body:JSON.stringify(body||{})});const j=await r.json();if(!r.ok)throw new Error(j?.error||'Request failed');return j;};globalThis.mountSidecarWebUi(document.getElementById('app'),{catalog:${payload},apiCall});})();
+  (()=>{const token=new URLSearchParams(location.search).get('token')||'';const headers=()=>({'Content-Type':'application/json',...(token?{'x-sidecar-token':token}:{})});const apiCall=async(path,body)=>{const r=await fetch(path,{method:'POST',headers:headers(),body:JSON.stringify(body||{})});const j=await r.json();if(!r.ok)throw new Error(j?.error||'Request failed');return j;};globalThis.mountSidecarWebUi(document.getElementById('app'),{catalog:${payload},motions:${motionsPayload},apiCall});})();
   </script></body></html>`;
 }
 
@@ -79,6 +83,9 @@ async function handleBridgeCall(method, args = {}) {
   if (method === "previewPreset") {
     return previewPreset(String(args.brand || ""));
   }
+  if (method === "previewMotion") {
+    return previewMotion(String(args.id || ""));
+  }
   if (method === "pickFile") {
     return openNativeFileDialog();
   }
@@ -120,11 +127,15 @@ export async function startSidecar({ injector, env = process.env } = {}) {
         }
         if (!authorized) return send(res, 401, { error: "unauthorized" });
         if (req.method === "GET" && url.pathname === "/api/state") {
-          return send(res, 200, { ok: true, version: VERSION, presets: CATALOG.length, ...injector.status() });
+          return send(res, 200, { ok: true, version: VERSION, presets: CATALOG.length, motions: MOTIONS.length, ...injector.status() });
         }
         if (req.method === "POST" && url.pathname === "/api/preview") {
           const { brand } = await readJson(req);
           return send(res, 200, previewPreset(String(brand || "")) || {});
+        }
+        if (req.method === "POST" && url.pathname === "/api/preview-motion") {
+          const { id } = await readJson(req);
+          return send(res, 200, previewMotion(String(id || "")) || {});
         }
         if (req.method === "POST" && url.pathname === "/api/pick-file") {
           return send(res, 200, await openNativeFileDialog());

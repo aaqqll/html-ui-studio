@@ -1,0 +1,1220 @@
+[
+  {
+    "id": "ink-switch",
+    "kind": "control",
+    "category": "core",
+    "title": "墨滴开关",
+    "en": "Ink Switch",
+    "type": "Switch",
+    "summaryZh": "打开时，墨色从滑块铺满轨道。关闭时，墨色收回滑块。",
+    "summary": "Ink spills from the thumb across the track, then draws back into the thumb when switched off.",
+    "tags": [
+      "Switch",
+      "ink",
+      "bleed"
+    ],
+    "notesZh": [
+      "支持用空格键和 Enter 键切换。",
+      "滑块压扁并回弹时，墨色通过圆形裁剪区域铺开。"
+    ],
+    "page": "index",
+    "sourceFile": "ui-moments/originals/index.html"
+  },
+  {
+    "id": "detent-dial",
+    "kind": "control",
+    "category": "core",
+    "title": "刻度旋钮",
+    "en": "Detent Dial",
+    "type": "Dial",
+    "summaryZh": "沿着旋钮拖动，指针会吸附到最近的刻度。每经过一格，数字就翻动一次。",
+    "summary": "Drag around the dial. The pointer snaps to the nearest tick, and the number flips as you cross each mark.",
+    "tags": [
+      "Dial",
+      "slider",
+      "ticks",
+      "drag"
+    ],
+    "notesZh": [
+      "支持方向键、Page Up、Page Down、Home 和 End。",
+      "拖过底部空隙时，数值会停在端点。"
+    ],
+    "page": "index",
+    "sourceFile": "ui-moments/originals/index.html"
+  },
+  {
+    "id": "hold-confirm",
+    "kind": "control",
+    "category": "core",
+    "title": "长按确认",
+    "en": "Hold to Confirm",
+    "type": "Button",
+    "summaryZh": "按住完成操作。提前松手会重置进度，即将完成时文字会轻轻颤动。",
+    "summary": "Hold to complete the action. The progress resets if you release early, and the label trembles just before completion.",
+    "tags": [
+      "Button",
+      "delete",
+      "hold",
+      "confirm"
+    ],
+    "notesZh": [
+      "支持鼠标、触屏和键盘。使用键盘时，按住空格键或 Enter 键。",
+      "轻点一下会提示你长按删除。"
+    ],
+    "page": "index",
+    "sourceFile": "ui-moments/originals/index.html"
+  },
+  {
+    "id": "odometer-stepper",
+    "kind": "control",
+    "category": "core",
+    "title": "滚轮步进器",
+    "en": "Odometer Stepper",
+    "type": "Stepper",
+    "summaryZh": "数字沿着数值变化的方向滚动。长按加减按钮可以加快滚动，到达上下限时会轻轻回弹。",
+    "summary": "Digits roll in the direction of the change. Hold either step button to speed up, with a soft bump at each limit.",
+    "tags": [
+      "Stepper",
+      "count",
+      "spinbutton",
+      "numbers"
+    ],
+    "notesZh": [
+      "支持方向键、Page Up、Page Down、Home 和 End。",
+      "数字在 9 和 0 之间切换时，滚动方向保持一致。"
+    ],
+    "page": "index",
+    "sourceFile": "ui-moments/originals/index.html"
+  },
+  {
+    "id": "leaf-tabs",
+    "kind": "control",
+    "category": "core",
+    "title": "翻页标签",
+    "en": "Leaf Tabs",
+    "type": "Tabs",
+    "summaryZh": "选中标记像翻书一样翻到新标签，柱形图依次长到新的数值。",
+    "summary": "The selection flips like a page onto the new tab, and the bars grow to their new values in sequence.",
+    "tags": [
+      "Tabs",
+      "page flip",
+      "charts"
+    ],
+    "notesZh": [
+      "标签支持方向键、Home 和 End。",
+      "折页动效会跟随切换方向。"
+    ],
+    "page": "index",
+    "sourceFile": "ui-moments/originals/index.html"
+  },
+  {
+    "id": "tide-progress",
+    "kind": "control",
+    "category": "core",
+    "title": "潮汐进度",
+    "en": "Tide Progress",
+    "type": "Progress",
+    "summaryZh": "水位像弹簧一样向目标回摆。百分比文字在水面上下以不同的颜色显示。",
+    "summary": "A spring moves the water level toward the target. The percentage changes contrast where it crosses the waterline.",
+    "tags": [
+      "Progress",
+      "liquid",
+      "canvas"
+    ],
+    "notesZh": [
+      "移出视口或暂停图鉴动效时，会停止绘制。",
+      "启用减少动态效果时，会直接显示结果。"
+    ],
+    "page": "index",
+    "sourceFile": "ui-moments/originals/index.html"
+  },
+  {
+    "id": "magnet-grid",
+    "kind": "control",
+    "category": "visual",
+    "title": "磁吸点阵",
+    "en": "Magnet Grid",
+    "type": "Pointer effect",
+    "summaryZh": "四十个点向指针靠拢。指针越近，点越大、越亮，移开后会弹回原位。",
+    "summary": "Forty dots pull toward the pointer, growing and brightening as it nears. They spring back when it leaves.",
+    "tags": [
+      "dot grid",
+      "pointer",
+      "magnetic"
+    ],
+    "notesZh": [],
+    "page": "visual",
+    "sourceFile": "ui-moments/originals/visual.html"
+  },
+  {
+    "id": "jelly-pad",
+    "kind": "control",
+    "category": "visual",
+    "title": "果冻方块",
+    "en": "Jelly Cube",
+    "type": "Drag",
+    "summaryZh": "拖动方块时，它会沿拖动方向拉伸。松手后，它会弹回中央。",
+    "summary": "Drag the cube to stretch it in the direction of motion. Release and it springs back to the center.",
+    "tags": [
+      "jelly",
+      "drag",
+      "spring"
+    ],
+    "notesZh": [],
+    "page": "visual",
+    "sourceFile": "ui-moments/originals/visual.html"
+  },
+  {
+    "id": "hue-orbit",
+    "kind": "control",
+    "category": "color",
+    "title": "色轮",
+    "en": "Hue Orbit",
+    "type": "Color picker",
+    "summaryZh": "沿色环拖动即可选色。选中的色点会放大，中心色块随之换色。",
+    "summary": "Drag around the wheel to pick a hue. The selected dot grows and the center swatch changes color.",
+    "tags": [
+      "color",
+      "color picker",
+      "ring"
+    ],
+    "notesZh": [],
+    "page": "color",
+    "sourceFile": "ui-moments/originals/color.html"
+  },
+  {
+    "id": "merge-drops",
+    "kind": "control",
+    "category": "visual",
+    "title": "融合水滴",
+    "en": "Merge Drops",
+    "type": "Drag",
+    "summaryZh": "把小水滴拖向大水滴时，两滴会融合。松手后，它们会分开并弹回原位。",
+    "summary": "Drag the small drop into the large one to merge them, then release to pull them apart and spring back.",
+    "tags": [
+      "droplet",
+      "gooey",
+      "merge"
+    ],
+    "notesZh": [],
+    "page": "visual",
+    "sourceFile": "ui-moments/originals/visual.html"
+  },
+  {
+    "id": "pull-cord",
+    "kind": "control",
+    "category": "color",
+    "title": "拉绳灯",
+    "en": "Pull Cord Lamp",
+    "type": "Switch",
+    "summaryZh": "拉动绳子即可开关灯。绳子会弹回，灯罩亮起时会投下暖色光束。",
+    "summary": "Pull the cord to toggle the lamp. The cord springs back and the shade casts a warm beam.",
+    "tags": [
+      "Switch",
+      "lamp",
+      "pull cord"
+    ],
+    "notesZh": [],
+    "page": "color",
+    "sourceFile": "ui-moments/originals/color.html"
+  },
+  {
+    "id": "flip-coin",
+    "kind": "control",
+    "category": "color",
+    "title": "抛硬币",
+    "en": "Flip Coin",
+    "type": "Button",
+    "summaryZh": "硬币翻转后落在太阳面或月亮面，阴影大小随硬币高度变化。",
+    "summary": "The coin flips and lands on the sun or moon side. Its shadow scales with its height.",
+    "tags": [
+      "coin",
+      "flip",
+      "random"
+    ],
+    "notesZh": [],
+    "page": "color",
+    "sourceFile": "ui-moments/originals/color.html"
+  },
+  {
+    "id": "ripple-pad",
+    "kind": "control",
+    "category": "visual",
+    "title": "涟漪画板",
+    "en": "Ripple Pad",
+    "type": "Pointer effect",
+    "summaryZh": "按下会荡开三道涟漪。按得越久，水滴越大，涟漪也越宽。",
+    "summary": "Press to send out three ripples. Hold longer for a larger drop and wider ripples.",
+    "tags": [
+      "ripple",
+      "hold",
+      "water"
+    ],
+    "notesZh": [],
+    "page": "visual",
+    "sourceFile": "ui-moments/originals/visual.html"
+  },
+  {
+    "id": "bloom-toggle",
+    "kind": "control",
+    "category": "visual",
+    "title": "花朵开关",
+    "en": "Bloom Toggle",
+    "type": "Switch",
+    "summaryZh": "六片花瓣依次打开，花心亮起。再次按下即可收拢花瓣。",
+    "summary": "Six petals open in sequence and light up the center. Press again to close the bloom.",
+    "tags": [
+      "Switch",
+      "flower",
+      "petals"
+    ],
+    "notesZh": [],
+    "page": "visual",
+    "sourceFile": "ui-moments/originals/visual.html"
+  },
+  {
+    "id": "swipe-confirm",
+    "kind": "control",
+    "category": "gestures",
+    "title": "滑动确认",
+    "en": "Swipe to Confirm",
+    "type": "Slider",
+    "summaryZh": "把滑块拖到底即可确认。提前松手会弹回，闪动的箭头提示拖动方向。",
+    "summary": "Drag the thumb to the end to confirm. Release early and it springs back; a flashing arrow shows which way to go.",
+    "tags": [
+      "swipe",
+      "confirm",
+      "drag"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "pull-refresh",
+    "kind": "control",
+    "category": "gestures",
+    "title": "下拉刷新",
+    "en": "Pull to Refresh",
+    "type": "List",
+    "summaryZh": "下拉时会画出进度环。拉过阈值后松手即可刷新，列表会落入新的一行。",
+    "summary": "Pull down to draw the progress ring. Release past the threshold to refresh and drop in a new row.",
+    "tags": [
+      "pull",
+      "refresh",
+      "List"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "elastic-string",
+    "kind": "control",
+    "category": "gestures",
+    "title": "弹弦",
+    "en": "Elastic String",
+    "type": "Drag",
+    "summaryZh": "从任意一点拉动弦线。松手后，振动会逐渐停下来。",
+    "summary": "Pull the string from any point and watch its vibration gradually settle.",
+    "tags": [
+      "string",
+      "spring",
+      "vibration"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "domino-row",
+    "kind": "control",
+    "category": "gestures",
+    "title": "多米诺",
+    "en": "Domino Row",
+    "type": "Button",
+    "summaryZh": "七块多米诺骨牌依次倒下。再按一次，它们按相反顺序立起来。",
+    "summary": "Seven dominoes fall in sequence. Press again and they stand up in reverse order.",
+    "tags": [
+      "domino",
+      "chain",
+      "stagger"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "rocker-switch",
+    "kind": "control",
+    "category": "gestures",
+    "title": "翘板开关",
+    "en": "Rocker Switch",
+    "type": "Switch",
+    "summaryZh": "墙壁式翘板开关会随按压翻转，按下的一侧变暗。",
+    "summary": "A wall-style rocker tilts in perspective, darkening the pressed side.",
+    "tags": [
+      "Switch",
+      "3D",
+      "rocker"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "scrub-wave",
+    "kind": "control",
+    "category": "gestures",
+    "title": "波形拖动",
+    "en": "Scrub Wave",
+    "type": "Slider",
+    "summaryZh": "播放或拖动时，波形条会随着播放头经过而点亮。",
+    "summary": "Waveform bars fill as the playhead passes during playback or dragging.",
+    "tags": [
+      "audio",
+      "waveform",
+      "Progress"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "snap-grid",
+    "kind": "control",
+    "category": "gestures",
+    "title": "吸附网格",
+    "en": "Snap Grid",
+    "type": "Drag",
+    "summaryZh": "拖动方块并松手，它会吸附到最近的格子。用方向键可以逐格移动。",
+    "summary": "Drag the tile and release to snap into the nearest cell. Arrow keys move it one cell at a time.",
+    "tags": [
+      "grid",
+      "snap",
+      "drag"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "radial-menu",
+    "kind": "control",
+    "category": "gestures",
+    "title": "扇形菜单",
+    "en": "Radial Menu",
+    "type": "Menu",
+    "summaryZh": "按下加号，四个操作沿弧线展开。加号旋转成关闭图标。",
+    "summary": "Press the plus to fan out four actions along an arc. The plus rotates into a close icon.",
+    "tags": [
+      "Menu",
+      "arc",
+      "expand"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "step-track",
+    "kind": "control",
+    "category": "gestures",
+    "title": "步骤条",
+    "en": "Step Track",
+    "type": "Progress",
+    "summaryZh": "前进时，轨道向前延伸，下一个节点随之弹起。",
+    "summary": "The track extends and the next node bounces as you advance.",
+    "tags": [
+      "steps",
+      "Progress",
+      "onboarding"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "breath-orb",
+    "kind": "control",
+    "category": "gestures",
+    "title": "呼吸球",
+    "en": "Breath Orb",
+    "type": "Rhythm",
+    "summaryZh": "圆球以四秒一吸、四秒一呼的节奏起伏，外环略微滞后。按下可以暂停。",
+    "summary": "The orb follows a four-second inhale and exhale, with an outer ring slightly behind. Press to pause.",
+    "tags": [
+      "breathing",
+      "Rhythm",
+      "meditation"
+    ],
+    "notesZh": [],
+    "page": "gestures",
+    "sourceFile": "ui-moments/originals/gestures.html"
+  },
+  {
+    "id": "stroke-checklist",
+    "kind": "control",
+    "category": "inputs",
+    "title": "划线清单",
+    "en": "Stroke Checklist",
+    "type": "Checkbox",
+    "summaryZh": "勾选时，对勾逐笔画出，删除线从左向右划过任务。",
+    "summary": "The checkmark draws itself and a line strikes through the task from left to right.",
+    "tags": [
+      "Checkbox",
+      "to-do"
+    ],
+    "notesZh": [],
+    "page": "inputs",
+    "sourceFile": "ui-moments/originals/inputs.html"
+  },
+  {
+    "id": "pebble-rating",
+    "kind": "control",
+    "category": "inputs",
+    "title": "石子评分",
+    "en": "Pebble Rating",
+    "type": "Rating",
+    "summaryZh": "把指针移到五颗不同的石子上可预览评分。选定后，石子依次弹跳。",
+    "summary": "Hover over five different pebbles to preview a rating. Select one and the pebbles bounce in sequence.",
+    "tags": [
+      "Rating",
+      "radio"
+    ],
+    "notesZh": [],
+    "page": "inputs",
+    "sourceFile": "ui-moments/originals/inputs.html"
+  },
+  {
+    "id": "notch-slider",
+    "kind": "control",
+    "category": "inputs",
+    "title": "档位滑块",
+    "en": "Notch Slider",
+    "type": "Slider",
+    "summaryZh": "在 XS 到 XL 之间拖动滑块。拖动时滑块变宽，当前档位的标签会抬起。",
+    "summary": "Drag the thumb between XS and XL. It widens during the drag and lifts the active size label.",
+    "tags": [
+      "Slider",
+      "range",
+      "sizes"
+    ],
+    "notesZh": [],
+    "page": "inputs",
+    "sourceFile": "ui-moments/originals/inputs.html"
+  },
+  {
+    "id": "strength-meter",
+    "kind": "control",
+    "category": "inputs",
+    "title": "密码强度",
+    "en": "Strength Meter",
+    "type": "Input",
+    "summaryZh": "四段强度条随密码强度填充并变色。切换密码可见性时，眼睛图标会眨一下。",
+    "summary": "Four segments fill and change color. The eye blinks when you toggle password visibility.",
+    "tags": [
+      "password",
+      "Input",
+      "strength"
+    ],
+    "notesZh": [],
+    "page": "inputs",
+    "sourceFile": "ui-moments/originals/inputs.html"
+  },
+  {
+    "id": "chip-input",
+    "kind": "control",
+    "category": "inputs",
+    "title": "标签输入",
+    "en": "Chip Input",
+    "type": "Input",
+    "summaryZh": "按 Enter 添加标签，按 Backspace 删除最后一个标签。输入重复标签时，输入框会抖动。",
+    "summary": "Press Enter to add a tag or Backspace to remove the last one. The field shakes on a duplicate.",
+    "tags": [
+      "tags",
+      "Input"
+    ],
+    "notesZh": [],
+    "page": "inputs",
+    "sourceFile": "ui-moments/originals/inputs.html"
+  },
+  {
+    "id": "plan-picker",
+    "kind": "control",
+    "category": "inputs",
+    "title": "方案卡片",
+    "en": "Plan Picker",
+    "type": "Radio cards",
+    "summaryZh": "选择另一张卡片时，边框会滑过去，到达后略微压缩。",
+    "summary": "The selection outline slides between cards and compresses slightly on arrival.",
+    "tags": [
+      "radio",
+      "Card",
+      "pricing"
+    ],
+    "notesZh": [],
+    "page": "inputs",
+    "sourceFile": "ui-moments/originals/inputs.html"
+  },
+  {
+    "id": "copy-morph",
+    "kind": "control",
+    "category": "actions",
+    "title": "复制按钮",
+    "en": "Copy Button",
+    "type": "Button",
+    "summaryZh": "复制图标变成对勾，文字向上滚动，显示「已复制」。",
+    "summary": "The copy icon becomes a checkmark, and the label rolls up to show “Copied.”",
+    "tags": [
+      "copy",
+      "Button",
+      "clipboard"
+    ],
+    "notesZh": [],
+    "page": "actions",
+    "sourceFile": "ui-moments/originals/actions.html"
+  },
+  {
+    "id": "like-burst",
+    "kind": "control",
+    "category": "actions",
+    "title": "点赞爆发",
+    "en": "Like Burst",
+    "type": "Button",
+    "summaryZh": "爱心先压扁再回弹，迸出一圈波纹和火花，计数随之滚动。",
+    "summary": "A heart squashes and rebounds, sending out a ring and sparks as the count rolls.",
+    "tags": [
+      "like",
+      "favorite",
+      "count"
+    ],
+    "notesZh": [],
+    "page": "actions",
+    "sourceFile": "ui-moments/originals/actions.html"
+  },
+  {
+    "id": "paper-plane",
+    "kind": "control",
+    "category": "actions",
+    "title": "纸飞机发送",
+    "en": "Paper Plane Send",
+    "type": "Button",
+    "summaryZh": "纸飞机先向后蓄力再飞走，文字显示「已发送」，随后纸飞机从左侧返回。",
+    "summary": "A paper plane pulls back before taking off. The label reads “Sent,” then the plane returns from the left.",
+    "tags": [
+      "send",
+      "Button",
+      "paper plane"
+    ],
+    "notesZh": [],
+    "page": "actions",
+    "sourceFile": "ui-moments/originals/actions.html"
+  },
+  {
+    "id": "download-ring",
+    "kind": "control",
+    "category": "actions",
+    "title": "下载进度环",
+    "en": "Download Ring",
+    "type": "Button",
+    "summaryZh": "按钮先变成进度环，完成后变成对勾。下载中再次按下可取消。",
+    "summary": "The button becomes a progress ring and then a checkmark. Press again during the download to cancel.",
+    "tags": [
+      "download",
+      "Progress",
+      "Button"
+    ],
+    "notesZh": [],
+    "page": "actions",
+    "sourceFile": "ui-moments/originals/actions.html"
+  },
+  {
+    "id": "code-shake",
+    "kind": "control",
+    "category": "actions",
+    "title": "验证码输入",
+    "en": "Code Shake",
+    "type": "Input",
+    "summaryZh": "输入四位验证码时，焦点自动前进，也支持粘贴。输错会抖动并清空，输对时各格会亮起。",
+    "summary": "A four-digit verification input advances automatically and supports paste. Wrong codes shake and clear, while the right code lights up each field.",
+    "tags": [
+      "verification code",
+      "OTP",
+      "Input"
+    ],
+    "notesZh": [],
+    "page": "actions",
+    "sourceFile": "ui-moments/originals/actions.html"
+  },
+  {
+    "id": "bell-toggle",
+    "kind": "control",
+    "category": "actions",
+    "title": "通知铃",
+    "en": "Bell Toggle",
+    "type": "Switch",
+    "summaryZh": "开启时铃铛摆动，角标弹出。关闭时，铃铛上会出现一道斜线。",
+    "summary": "The bell swings and its badge pops in. A slash crosses the bell when turned off.",
+    "tags": [
+      "Notification",
+      "Switch",
+      "bell"
+    ],
+    "notesZh": [],
+    "page": "actions",
+    "sourceFile": "ui-moments/originals/actions.html"
+  },
+  {
+    "id": "paper-fold",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "纸张折叠",
+    "en": "Paper Fold",
+    "type": "Geometry",
+    "summaryZh": "纸片沿对角折痕依次掀起，再落回原位。",
+    "summary": "Sheets lift one by one along a diagonal fold, then settle back into place.",
+    "tags": [
+      "Geometry",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/originals.mjs",
+    "className": "um-paper-fold",
+    "parts": [
+      "leaf leaf-back",
+      "leaf leaf-middle",
+      "leaf leaf-front"
+    ],
+    "defaults": {
+      "size": 86,
+      "color": "#a44333",
+      "speed": 2.4
+    },
+    "darkColor": "#d2d2d7",
+    "css": ".um-paper-fold {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-paper-fold *, .um-paper-fold *::before, .um-paper-fold *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-paper-fold {\n  display: grid;\n  place-items: center;\n  perspective: calc(var(--size) * 1.7);\n  transform-style: preserve-3d;\n}\n.um-paper-fold .leaf {\n  grid-area: 1 / 1;\n  width: 55%;\n  height: 65%;\n  border: 1px solid currentColor;\n  border-radius: 8% 18% 16% 9%;\n  background: color-mix(in srgb, currentColor var(--ink), transparent);\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent);\n  transform-origin: 8% 88%;\n  transform: translate(18%, var(--shift)) rotateZ(-38deg) rotateY(0deg);\n  animation: um-open-leaf var(--period) cubic-bezier(.58,.03,.24,.99) var(--delay) infinite;\n}\n.um-paper-fold .leaf-back { --shift: 14%; --delay: -0.03s; --ink: 20%; }\n.um-paper-fold .leaf-middle { --shift: 0%; --delay: calc(var(--period) * -.065); --ink: 37%; }\n.um-paper-fold .leaf-front { --shift: -14%; --delay: calc(var(--period) * -.13); --ink: 67%; }\n.um-paper-fold .leaf-front::after {\n  content: '';\n  position: absolute;\n  inset: 16% 20% 66%;\n  border-block: 1px solid currentColor;\n  opacity: .55;\n}\n@keyframes um-open-leaf {\n  0%, 15%, 90%, 100% { transform: translate(18%, var(--shift)) rotateZ(-38deg) rotateY(0deg); }\n  49% { transform: translate(22%, calc(var(--shift) * 1.55 - 12%)) rotateZ(-52deg) rotateY(-68deg); }\n  72% { transform: translate(18%, var(--shift)) rotateZ(-34deg) rotateY(8deg); }\n}"
+  },
+  {
+    "id": "signal-return",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "信号回转",
+    "en": "Signal Return",
+    "type": "Lines",
+    "summaryZh": "信号沿折线传到远端，再从下方轨道折返。",
+    "summary": "A signal follows the zigzag to the far end and returns along the lower track.",
+    "tags": [
+      "Lines",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/originals.mjs",
+    "className": "um-signal-return",
+    "parts": [
+      "route route-out",
+      "route route-back",
+      "terminal terminal-start",
+      "terminal terminal-end",
+      "signal"
+    ],
+    "defaults": {
+      "size": 108,
+      "color": "#64488c",
+      "speed": 2.65
+    },
+    "darkColor": "#e8e8ed",
+    "css": ".um-signal-return {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-signal-return *, .um-signal-return *::before, .um-signal-return *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-signal-return .route {\n  position: absolute;\n  inset: 0;\n  background: currentColor;\n  clip-path: var(--rail);\n  opacity: .28;\n}\n.um-signal-return .route-out { --rail: polygon(10% 61%, 30.5% 61%, 57.5% 28%, 90% 28%, 90% 30%, 58.5% 30%, 31.5% 63%, 10% 63%); }\n.um-signal-return .route-back { --rail: polygon(10% 72%, 39.5% 72%, 66.5% 39%, 90% 39%, 90% 41%, 67.5% 41%, 40.5% 74%, 10% 74%); }\n.um-signal-return .terminal {\n  position: absolute;\n  top: var(--top);\n  left: var(--left);\n  width: 13%;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  border: 1px solid currentColor;\n  transform: translate(-50%, -50%);\n  animation: um-return-ping var(--period) ease-out var(--delay) infinite;\n}\n.um-signal-return .terminal-start { --top: 67.5%; --left: 10%; --delay: 0s; }\n.um-signal-return .terminal-end { --top: 34.5%; --left: 90%; --delay: calc(var(--period) * -.5); }\n.um-signal-return .signal {\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 12%;\n  height: 5%;\n  border-radius: 50%;\n  background: currentColor;\n  offset-path: polygon(10% 62%, 31% 62%, 58% 29%, 90% 29%, 90% 40%, 67% 40%, 40% 73%, 10% 73%);\n  animation: um-return-trip var(--period) linear infinite;\n}\n@keyframes um-return-trip {\n  0%, 8% { offset-distance: 0%; }\n  48%, 58% { offset-distance: 50%; }\n  96%, 100% { offset-distance: 100%; }\n}\n@keyframes um-return-ping {\n  0%, 88% { transform: translate(-50%, -50%) scale(.8); opacity: .8; }\n  18%, 76% { transform: translate(-50%, -50%) scale(1.6); opacity: .18; }\n}"
+  },
+  {
+    "id": "tide-ring",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "潮环",
+    "en": "Tide Ring",
+    "type": "Rings",
+    "summaryZh": "旋转的圆弧像潮水一样涨落。",
+    "summary": "A rotating arc swells and recedes like the tide.",
+    "tags": [
+      "Rings",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-tide-ring",
+    "parts": [
+      "track",
+      "arc"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#434eaa",
+      "speed": 1.6
+    },
+    "darkColor": "#bcc4ff",
+    "css": ".um-tide-ring {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-tide-ring *, .um-tide-ring *::before, .um-tide-ring *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n@property --um-sweep { syntax: '<percentage>'; inherits: false; initial-value: 10%; }\n.um-tide-ring .track, .um-tide-ring .arc {\n  position: absolute;\n  inset: 12%;\n  border-radius: 50%;\n  border: calc(var(--size) * .08) solid currentColor;\n}\n.um-tide-ring .track { opacity: .16; }\n.um-tide-ring .arc {\n  -webkit-mask: conic-gradient(#000 var(--um-sweep), transparent 0);\n  mask: conic-gradient(#000 var(--um-sweep), transparent 0);\n  animation: um-tide-sweep var(--period) cubic-bezier(.55,.1,.35,.95) infinite, um-tide-turn calc(var(--period) * 1.5) linear infinite;\n}\n@keyframes um-tide-sweep { 0%, 100% { --um-sweep: 8%; } 50% { --um-sweep: 72%; } }\n@keyframes um-tide-turn { to { transform: rotate(1turn); } }"
+  },
+  {
+    "id": "stack-blocks",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "叠块",
+    "en": "Stack Blocks",
+    "type": "Geometry",
+    "summaryZh": "三块薄片依次落下叠起，再一起滑出。",
+    "summary": "Three tiles drop into a stack, then slide out together.",
+    "tags": [
+      "Geometry",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-stack-blocks",
+    "parts": [
+      "block block-1",
+      "block block-2",
+      "block block-3"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#a4492f",
+      "speed": 2.2
+    },
+    "darkColor": "#ffbd99",
+    "css": ".um-stack-blocks {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-stack-blocks *, .um-stack-blocks *::before, .um-stack-blocks *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-stack-blocks .block {\n  position: absolute;\n  left: 32%;\n  width: 36%;\n  height: 18%;\n  border-radius: 12%;\n  background: currentColor;\n  bottom: var(--rest);\n  animation: um-stack-drop var(--period) cubic-bezier(.5,0,.3,1) infinite;\n  animation-delay: var(--delay);\n  opacity: 0;\n}\n.um-stack-blocks .block-1 { --rest: 18%; --delay: 0s; }\n.um-stack-blocks .block-2 { --rest: 40%; --delay: calc(var(--period) * .12); }\n.um-stack-blocks .block-3 { --rest: 62%; --delay: calc(var(--period) * .24); }\n.um-stack-blocks .block-2 { filter: opacity(.72); }\n.um-stack-blocks .block-3 { filter: opacity(.48); }\n@keyframes um-stack-drop {\n  0% { transform: translateY(-120%); opacity: 0; }\n  10% { opacity: 1; }\n  22% { transform: translateY(0) scale(1.08, .86); opacity: 1; }\n  30%, 66% { transform: translateY(0); opacity: 1; }\n  86%, 100% { transform: translateX(160%); opacity: 0; }\n}"
+  },
+  {
+    "id": "metronome-dot",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "节拍弹跳",
+    "en": "Beat Bounce",
+    "type": "Dots",
+    "summaryZh": "圆点在两条竖线之间来回弹跳，撞到时会压扁。",
+    "summary": "A dot bounces between two bars and squashes on contact.",
+    "tags": [
+      "Dots",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-metronome-dot",
+    "parts": [
+      "wall wall-left",
+      "wall wall-right",
+      "dot"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#2f6f86",
+      "speed": 1.1
+    },
+    "darkColor": "#9fdcf0",
+    "css": ".um-metronome-dot {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-metronome-dot *, .um-metronome-dot *::before, .um-metronome-dot *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-metronome-dot .wall {\n  position: absolute;\n  top: 30%;\n  width: 5%;\n  height: 40%;\n  border-radius: 100px;\n  background: currentColor;\n  opacity: .35;\n}\n.um-metronome-dot .wall-left { left: 14%; animation: um-meter-hit var(--period) ease-out infinite; }\n.um-metronome-dot .wall-right { right: 14%; animation: um-meter-hit var(--period) ease-out calc(var(--period) * -.5) infinite; }\n.um-metronome-dot .dot {\n  position: absolute;\n  top: 41%;\n  left: 21%;\n  width: 18%;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  background: currentColor;\n  animation: um-meter-swing var(--period) cubic-bezier(.45,0,.55,1) infinite;\n}\n@keyframes um-meter-swing {\n  0% { transform: translateX(0) scale(.78, 1.16); transform-origin: left; }\n  8% { transform: translateX(0) scale(1); }\n  42% { transform: translateX(255%) scale(1); }\n  50% { transform: translateX(255%) scale(.78, 1.16); }\n  58% { transform: translateX(255%) scale(1); }\n  92% { transform: translateX(0) scale(1); }\n  100% { transform: translateX(0) scale(.78, 1.16); }\n}\n@keyframes um-meter-hit { 0%, 12% { opacity: .9; transform: scaleY(1.15); } 30%, 100% { opacity: .35; transform: none; } }"
+  },
+  {
+    "id": "rising-words",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "浮字",
+    "en": "Floating Text",
+    "type": "Text",
+    "summaryZh": "「Loading」的字母从左向右依次升起、落下。",
+    "summary": "The letters in “Loading” rise and fall from left to right.",
+    "tags": [
+      "Text",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-rising-words",
+    "parts": [
+      "ch ch-0",
+      "ch ch-1",
+      "ch ch-2",
+      "ch ch-3",
+      "ch ch-4",
+      "ch ch-5",
+      "ch ch-6"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 1.8
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-rising-words {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-rising-words *, .um-rising-words *::before, .um-rising-words *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-rising-words {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: calc(var(--size) * 1.5);\n  font: 600 calc(var(--size) * .22) / 1 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  letter-spacing: .01em;\n}\n.um-rising-words .ch { animation: um-words-rise var(--period) cubic-bezier(.3,.7,.3,1) infinite; }\n.um-rising-words .ch-0 { animation-delay: calc(var(--period) * 0.00); }\n.um-rising-words .ch-0::before { content: 'L'; }\n.um-rising-words .ch-1 { animation-delay: calc(var(--period) * 0.07); }\n.um-rising-words .ch-1::before { content: 'o'; }\n.um-rising-words .ch-2 { animation-delay: calc(var(--period) * 0.14); }\n.um-rising-words .ch-2::before { content: 'a'; }\n.um-rising-words .ch-3 { animation-delay: calc(var(--period) * 0.21); }\n.um-rising-words .ch-3::before { content: 'd'; }\n.um-rising-words .ch-4 { animation-delay: calc(var(--period) * 0.28); }\n.um-rising-words .ch-4::before { content: 'i'; }\n.um-rising-words .ch-5 { animation-delay: calc(var(--period) * 0.35); }\n.um-rising-words .ch-5::before { content: 'n'; }\n.um-rising-words .ch-6 { animation-delay: calc(var(--period) * 0.42); }\n.um-rising-words .ch-6::before { content: 'g'; }\n@keyframes um-words-rise {\n  0%, 50%, 100% { transform: translateY(0); opacity: .4; }\n  20% { transform: translateY(-22%); opacity: 1; }\n  32% { transform: translateY(4%); opacity: .85; }\n}"
+  },
+  {
+    "id": "dot-field",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "点阵波",
+    "en": "Dot Field",
+    "type": "Dots",
+    "summaryZh": "九个点沿对角线依次变大，像风掠过田地。",
+    "summary": "Nine dots swell along a diagonal, like wind crossing a field.",
+    "tags": [
+      "Dots",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-dot-field",
+    "parts": [
+      "cell cell-0",
+      "cell cell-1",
+      "cell cell-2",
+      "cell cell-1",
+      "cell cell-2",
+      "cell cell-3",
+      "cell cell-2",
+      "cell cell-3",
+      "cell cell-4"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#2f6f86",
+      "speed": 1.4
+    },
+    "darkColor": "#9fdcf0",
+    "css": ".um-dot-field {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-dot-field *, .um-dot-field *::before, .um-dot-field *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-dot-field {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 9%;\n  padding: 20%;\n}\n.um-dot-field .cell {\n  border-radius: 50%;\n  background: currentColor;\n  aspect-ratio: 1;\n  animation: um-field-wave var(--period) ease-in-out infinite;\n}\n.um-dot-field .cell-1 { animation-delay: calc(var(--period) * .1); }\n.um-dot-field .cell-2 { animation-delay: calc(var(--period) * .2); }\n.um-dot-field .cell-3 { animation-delay: calc(var(--period) * .3); }\n.um-dot-field .cell-4 { animation-delay: calc(var(--period) * .4); }\n@keyframes um-field-wave { 0%, 60%, 100% { transform: scale(.45); opacity: .35; } 25% { transform: scale(1); opacity: 1; } }"
+  },
+  {
+    "id": "sand-turn",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "翻转沙漏",
+    "en": "Sand Turn",
+    "type": "Icons",
+    "summaryZh": "沙子流到下半部，沙漏随后翻转。",
+    "summary": "Sand runs into the lower half, then the hourglass flips.",
+    "tags": [
+      "Icons",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-sand-turn",
+    "parts": [
+      "cap cap-top",
+      "cap cap-bottom",
+      "bulb bulb-top",
+      "bulb bulb-bottom",
+      "sand sand-top",
+      "sand sand-bottom",
+      "stream"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#a4492f",
+      "speed": 2.6
+    },
+    "darkColor": "#ffbd99",
+    "css": ".um-sand-turn {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-sand-turn *, .um-sand-turn *::before, .um-sand-turn *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-sand-turn { animation: um-sand-flip var(--period) cubic-bezier(.6,0,.3,1) infinite; }\n.um-sand-turn .cap { position: absolute; left: 24%; right: 24%; height: 7%; border-radius: 100px; background: currentColor; }\n.um-sand-turn .cap-top { top: 14%; }\n.um-sand-turn .cap-bottom { bottom: 14%; }\n.um-sand-turn .bulb { position: absolute; left: 29%; right: 29%; height: 29%; background: currentColor; opacity: .2; }\n.um-sand-turn .bulb-top { top: 21%; clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%); }\n.um-sand-turn .bulb-bottom { bottom: 21%; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }\n.um-sand-turn .sand { position: absolute; left: 33%; right: 33%; background: currentColor; }\n.um-sand-turn .sand-top {\n  top: 23%;\n  height: 25%;\n  clip-path: polygon(0 0, 100% 0, 50% 100%);\n  transform-origin: bottom;\n  animation: um-sand-drain var(--period) linear infinite;\n}\n.um-sand-turn .sand-bottom {\n  bottom: 21%;\n  height: 25%;\n  clip-path: polygon(50% 0, 100% 100%, 0 100%);\n  transform-origin: bottom;\n  animation: um-sand-fill var(--period) linear infinite;\n}\n.um-sand-turn .stream { position: absolute; left: 49%; width: 2%; top: 49%; height: 28%; background: currentColor; animation: um-sand-stream var(--period) linear infinite; }\n@keyframes um-sand-drain { 0% { transform: scale(1); } 70%, 100% { transform: scale(0); } }\n@keyframes um-sand-fill { 0% { transform: scale(0); } 70%, 100% { transform: scale(1); } }\n@keyframes um-sand-stream { 0%, 68% { opacity: .8; } 70%, 100% { opacity: 0; } }\n@keyframes um-sand-flip { 0%, 72% { transform: rotate(0); } 100% { transform: rotate(.5turn); } }"
+  },
+  {
+    "id": "draft-card",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "文稿骨架",
+    "en": "Article Skeleton",
+    "type": "States",
+    "summaryZh": "一束高光扫过头像和三行占位线。",
+    "summary": "A highlight sweeps across an avatar and three placeholder lines.",
+    "tags": [
+      "States",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-draft-card",
+    "parts": [
+      "avatar",
+      "line line-1",
+      "line line-2",
+      "line line-3"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#434eaa",
+      "speed": 1.6
+    },
+    "darkColor": "#bcc4ff",
+    "css": ".um-draft-card {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-draft-card *, .um-draft-card *::before, .um-draft-card *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-draft-card { width: calc(var(--size) * 1.6); }\n.um-draft-card > * {\n  position: absolute;\n  background: linear-gradient(90deg, color-mix(in srgb, currentColor 18%, transparent) 30%, color-mix(in srgb, currentColor 42%, transparent) 50%, color-mix(in srgb, currentColor 18%, transparent) 70%) 0 0 / 300% 100%;\n  animation: um-draft-shine var(--period) ease-in-out infinite;\n}\n.um-draft-card .avatar { left: 10%; top: 24%; width: 18%; aspect-ratio: 1; border-radius: 50%; }\n.um-draft-card .line { left: 36%; height: 9%; border-radius: 100px; }\n.um-draft-card .line-1 { top: 26%; width: 40%; }\n.um-draft-card .line-2 { top: 46%; width: 54%; left: 10%; animation-delay: calc(var(--period) * .08); }\n.um-draft-card .line-3 { top: 63%; width: 38%; left: 10%; animation-delay: calc(var(--period) * .16); }\n@keyframes um-draft-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }"
+  },
+  {
+    "id": "clock-hands",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "时针",
+    "en": "Clock Hands",
+    "type": "Lines",
+    "summaryZh": "长针转一圈，短针向前移动，刻度随之亮起。",
+    "summary": "The long hand turns once as the short hand advances and the ticks light up.",
+    "tags": [
+      "Lines",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-clock-hands",
+    "parts": [
+      "face",
+      "tick tick-1",
+      "tick tick-2",
+      "tick tick-3",
+      "tick tick-4",
+      "hand hand-hour",
+      "hand hand-minute",
+      "pin"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#2f6f86",
+      "speed": 2
+    },
+    "darkColor": "#9fdcf0",
+    "css": ".um-clock-hands {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-clock-hands *, .um-clock-hands *::before, .um-clock-hands *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-clock-hands .face { position: absolute; inset: 14%; border-radius: 50%; border: calc(var(--size) * .045) solid currentColor; opacity: .3; }\n.um-clock-hands .tick { position: absolute; left: 48.5%; top: 20%; width: 3%; height: 8%; border-radius: 100px; background: currentColor; transform-origin: 50% 375%; transform: rotate(var(--r)); animation: um-clock-tick calc(var(--period) * 4) steps(1) var(--d) infinite; opacity: .3; }\n.um-clock-hands .tick-1 { --r: 0deg; --d: 0s; }\n.um-clock-hands .tick-2 { --r: 90deg; --d: calc(var(--period) * -3); }\n.um-clock-hands .tick-3 { --r: 180deg; --d: calc(var(--period) * -2); }\n.um-clock-hands .tick-4 { --r: 270deg; --d: calc(var(--period) * -1); }\n.um-clock-hands .hand { position: absolute; left: 48%; bottom: 50%; width: 4%; border-radius: 100px; background: currentColor; transform-origin: 50% 100%; }\n.um-clock-hands .hand-minute { height: 30%; animation: um-clock-spin var(--period) linear infinite; }\n.um-clock-hands .hand-hour { height: 20%; opacity: .7; animation: um-clock-spin calc(var(--period) * 4) steps(4) infinite; }\n.um-clock-hands .pin { position: absolute; inset: 46%; border-radius: 50%; background: currentColor; }\n@keyframes um-clock-spin { to { transform: rotate(1turn); } }\n@keyframes um-clock-tick { 0% { opacity: 1; } 25%, 100% { opacity: .3; } }"
+  },
+  {
+    "id": "orbit-pair",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "双星绕行",
+    "en": "Orbit Pair",
+    "type": "Rings",
+    "summaryZh": "两个点沿相反方向绕行，相遇时会缩小。",
+    "summary": "Two dots orbit in opposite directions and shrink as they meet.",
+    "tags": [
+      "Rings",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-orbit-pair",
+    "parts": [
+      "path",
+      "star star-a",
+      "star star-b"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 1.4
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-orbit-pair {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-orbit-pair *, .um-orbit-pair *::before, .um-orbit-pair *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-orbit-pair .path { position: absolute; inset: 18%; border-radius: 50%; border: calc(var(--size) * .03) solid currentColor; opacity: .2; }\n.um-orbit-pair .star { position: absolute; inset: 0; animation: um-pair-turn var(--period) cubic-bezier(.45,.05,.55,.95) infinite; }\n.um-orbit-pair .star::before { position: absolute; top: 12%; left: 50%; width: 16%; aspect-ratio: 1; margin-left: -8%; content: ''; border-radius: 50%; background: currentColor; animation: um-pair-size calc(var(--period) / 2) ease-in-out infinite; }\n.um-orbit-pair .star-b { animation-direction: reverse; }\n@keyframes um-pair-turn { to { transform: rotate(1turn); } }\n@keyframes um-pair-size { 0%, 100% { transform: scale(1); } 50% { transform: scale(.55); } }"
+  },
+  {
+    "id": "level-bars",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "电平",
+    "en": "Level Bars",
+    "type": "Lines",
+    "summaryZh": "五根竖条像音量电平表一样起伏。",
+    "summary": "Five bars rise and fall like an audio level meter.",
+    "tags": [
+      "Lines",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-level-bars",
+    "parts": [
+      "bar bar-0",
+      "bar bar-1",
+      "bar bar-2",
+      "bar bar-3",
+      "bar bar-4"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 1.2
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-level-bars {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-level-bars *, .um-level-bars *::before, .um-level-bars *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-level-bars { display: flex; align-items: center; justify-content: center; gap: 7%; }\n.um-level-bars .bar { width: 9%; height: 60%; border-radius: 100px; background: currentColor; transform-origin: center; animation: um-level var(--period) ease-in-out infinite; }\n.um-level-bars .bar-0 { animation-delay: calc(var(--period) * -.5); }\n.um-level-bars .bar-1 { animation-delay: calc(var(--period) * -.2); }\n.um-level-bars .bar-2 { animation-delay: calc(var(--period) * -.7); }\n.um-level-bars .bar-3 { animation-delay: calc(var(--period) * -.35); }\n.um-level-bars .bar-4 { animation-delay: calc(var(--period) * -.9); }\n@keyframes um-level { 0%, 100% { transform: scaleY(.25); } 30% { transform: scaleY(1); } 60% { transform: scaleY(.5); } }"
+  },
+  {
+    "id": "square-lap",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "绕方",
+    "en": "Square Track",
+    "type": "Geometry",
+    "summaryZh": "一个方块沿方框绕行，在每个角停顿片刻。",
+    "summary": "A square travels around a frame, pausing at each corner.",
+    "tags": [
+      "Geometry",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-square-lap",
+    "parts": [
+      "frame",
+      "runner"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 1.8
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-square-lap {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-square-lap *, .um-square-lap *::before, .um-square-lap *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-square-lap .frame { position: absolute; inset: 22%; border: calc(var(--size) * .035) solid currentColor; border-radius: 12%; opacity: .25; }\n.um-square-lap .runner { position: absolute; top: 15%; left: 15%; width: 14%; aspect-ratio: 1; border-radius: 22%; background: currentColor; animation: um-lap var(--period) cubic-bezier(.6,0,.4,1) infinite; }\n@keyframes um-lap {\n  0%, 6% { transform: translate(0, 0); }\n  25%, 31% { transform: translate(400%, 0) rotate(90deg); }\n  50%, 56% { transform: translate(400%, 400%) rotate(180deg); }\n  75%, 81% { transform: translate(0, 400%) rotate(270deg); }\n  100% { transform: translate(0, 0) rotate(360deg); }\n}"
+  },
+  {
+    "id": "pendulum",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "摆锤",
+    "en": "Pendulum",
+    "type": "Lines",
+    "summaryZh": "摆锤左右摆动，接近两端时放慢。",
+    "summary": "A pendulum swings side to side and slows at the top of each swing.",
+    "tags": [
+      "Lines",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-pendulum",
+    "parts": [
+      "pivot",
+      "arm"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 1.6
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-pendulum {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-pendulum *, .um-pendulum *::before, .um-pendulum *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-pendulum .pivot { position: absolute; top: 14%; left: 30%; right: 30%; height: 4%; border-radius: 100px; background: currentColor; opacity: .35; }\n.um-pendulum .arm { position: absolute; top: 16%; left: 49%; width: 2%; height: 48%; background: currentColor; transform-origin: 50% 0; animation: um-swing var(--period) ease-in-out infinite alternate; }\n.um-pendulum .arm::after { position: absolute; bottom: -9%; left: 50%; width: calc(var(--size) * .17); aspect-ratio: 1; margin-left: calc(var(--size) * -.085); content: ''; border-radius: 50%; background: currentColor; }\n@keyframes um-swing { from { transform: rotate(38deg); } to { transform: rotate(-38deg); } }"
+  },
+  {
+    "id": "nested-squares",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "回字",
+    "en": "Nested Squares",
+    "type": "Geometry",
+    "summaryZh": "三道方框从中心向外扩张，最外层逐渐淡去。",
+    "summary": "Three square outlines expand from the center, with the outer one fading away.",
+    "tags": [
+      "Geometry",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-nested-squares",
+    "parts": [
+      "box box-1",
+      "box box-2",
+      "box box-3"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 2
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-nested-squares {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-nested-squares *, .um-nested-squares *::before, .um-nested-squares *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-nested-squares .box { position: absolute; inset: 0; margin: auto; width: 70%; aspect-ratio: 1; border: calc(var(--size) * .035) solid currentColor; border-radius: 14%; animation: um-nest var(--period) cubic-bezier(.3,.6,.4,1) infinite; }\n.um-nested-squares .box-2 { animation-delay: calc(var(--period) * -.33); }\n.um-nested-squares .box-3 { animation-delay: calc(var(--period) * -.66); }\n@keyframes um-nest { 0% { transform: scale(.15) rotate(0deg); opacity: 0; } 20% { opacity: 1; } 100% { transform: scale(1) rotate(90deg); opacity: 0; } }"
+  },
+  {
+    "id": "gap-ring",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "缺环",
+    "en": "Broken Ring",
+    "type": "Rings",
+    "summaryZh": "断续的圆环持续转动，缺口时开时合。",
+    "summary": "A dashed ring spins as its gap opens and closes.",
+    "tags": [
+      "Rings",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-gap-ring",
+    "parts": [
+      "ring"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 1.3
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-gap-ring {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-gap-ring *, .um-gap-ring *::before, .um-gap-ring *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-gap-ring .ring { position: absolute; inset: 14%; border-radius: 50%; border: calc(var(--size) * .07) dashed currentColor; animation: um-gap-spin var(--period) linear infinite, um-gap-breathe calc(var(--period) * 2) ease-in-out infinite; }\n@keyframes um-gap-spin { to { rotate: 1turn; } }\n@keyframes um-gap-breathe { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: .82; opacity: .55; } }"
+  },
+  {
+    "id": "pixel-snake",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "方阵蛇",
+    "en": "Pixel Snake",
+    "type": "Geometry",
+    "summaryZh": "一串亮点在 4×4 方阵中蜿蜒穿行。",
+    "summary": "A lit snake winds through a four-by-four grid.",
+    "tags": [
+      "Geometry",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-pixel-snake",
+    "parts": [
+      "px px-0",
+      "px px-1",
+      "px px-2",
+      "px px-3",
+      "px px-7",
+      "px px-6",
+      "px px-5",
+      "px px-4",
+      "px px-8",
+      "px px-9",
+      "px px-10",
+      "px px-11",
+      "px px-15",
+      "px px-14",
+      "px px-13",
+      "px px-12"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 1.8
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-pixel-snake {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-pixel-snake *, .um-pixel-snake *::before, .um-pixel-snake *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-pixel-snake { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6%; padding: 18%; }\n.um-pixel-snake .px { border-radius: 22%; background: currentColor; opacity: .14; animation: um-snake var(--period) linear infinite; }\n.um-pixel-snake .px-0 { animation-delay: calc(var(--period) * -1.0000); }\n.um-pixel-snake .px-1 { animation-delay: calc(var(--period) * -0.9375); }\n.um-pixel-snake .px-2 { animation-delay: calc(var(--period) * -0.8750); }\n.um-pixel-snake .px-3 { animation-delay: calc(var(--period) * -0.8125); }\n.um-pixel-snake .px-4 { animation-delay: calc(var(--period) * -0.7500); }\n.um-pixel-snake .px-5 { animation-delay: calc(var(--period) * -0.6875); }\n.um-pixel-snake .px-6 { animation-delay: calc(var(--period) * -0.6250); }\n.um-pixel-snake .px-7 { animation-delay: calc(var(--period) * -0.5625); }\n.um-pixel-snake .px-8 { animation-delay: calc(var(--period) * -0.5000); }\n.um-pixel-snake .px-9 { animation-delay: calc(var(--period) * -0.4375); }\n.um-pixel-snake .px-10 { animation-delay: calc(var(--period) * -0.3750); }\n.um-pixel-snake .px-11 { animation-delay: calc(var(--period) * -0.3125); }\n.um-pixel-snake .px-12 { animation-delay: calc(var(--period) * -0.2500); }\n.um-pixel-snake .px-13 { animation-delay: calc(var(--period) * -0.1875); }\n.um-pixel-snake .px-14 { animation-delay: calc(var(--period) * -0.1250); }\n.um-pixel-snake .px-15 { animation-delay: calc(var(--period) * -0.0625); }\n@keyframes um-snake { 0% { opacity: 1; } 22% { opacity: .14; } 100% { opacity: .14; } }"
+  },
+  {
+    "id": "flip-tile",
+    "kind": "loader",
+    "category": "loaders",
+    "title": "翻块",
+    "en": "Flip Tile",
+    "type": "Geometry",
+    "summaryZh": "方块先横向翻转，再纵向翻转，像沿纸面滚动。",
+    "summary": "A square flips horizontally, then vertically, as if rolling across a page.",
+    "tags": [
+      "Geometry",
+      "CSS",
+      "loading"
+    ],
+    "sourceFile": "ui-moments/loaders/motifs.mjs",
+    "className": "um-flip-tile",
+    "parts": [
+      "tile"
+    ],
+    "defaults": {
+      "size": 72,
+      "color": "#18181b",
+      "speed": 1.6
+    },
+    "darkColor": "#fafafa",
+    "css": ".um-flip-tile {\n  display: block;\n  position: relative;\n  width: var(--size);\n  aspect-ratio: 1;\n  color: var(--color);\n}\n@media (prefers-reduced-motion: reduce) {\n  .um-flip-tile *, .um-flip-tile *::before, .um-flip-tile *::after {\n    animation-play-state: paused !important;\n  }\n}\n\n.um-flip-tile { perspective: calc(var(--size) * 3); }\n.um-flip-tile .tile { position: absolute; inset: 26%; border-radius: 12%; background: currentColor; animation: um-flip var(--period) cubic-bezier(.45,0,.55,1) infinite; }\n@keyframes um-flip {\n  0% { transform: rotateX(0) rotateY(0); }\n  50% { transform: rotateX(-180deg) rotateY(0); }\n  100% { transform: rotateX(-180deg) rotateY(-180deg); }\n}"
+  }
+]

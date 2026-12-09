@@ -5,10 +5,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   FEATURED_PRESETS,
+  FEATURED_MOTION_IDS,
   IMPECCABLE_COMMANDS,
   STUDIO_PATHS,
   loadCatalog,
   previewPreset,
+  loadMotions,
+  previewMotion,
 } from "../studio-core.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,6 +39,17 @@ assert.equal(IMPECCABLE_COMMANDS.length, 14);
 const claudePreview = previewPreset("claude");
 assert.ok(claudePreview && claudePreview.swatches.length > 0 && claudePreview.excerpt.length > 50);
 
+assert.ok(fs.existsSync(STUDIO_PATHS.uiMomentsCatalog));
+const motions = loadMotions();
+assert.equal(motions.length, 54, `Expected 54 UI Moments, got ${motions.length}`);
+assert.equal(FEATURED_MOTION_IDS.length, 8);
+
+const copyPreview = previewMotion("copy-morph");
+assert.ok(copyPreview && copyPreview.kind === "control" && copyPreview.htmlSnippet.includes("copy-morph"));
+
+const loaderPreview = previewMotion("paper-fold");
+assert.ok(loaderPreview && loaderPreview.kind === "loader" && loaderPreview.css.includes("um-paper-fold"));
+
 for (const scriptRel of [
   "studio-core.mjs",
   "studio-server.mjs",
@@ -61,6 +75,7 @@ console.log(
       name: manifest.name,
       version: manifest.version,
       presets: catalog.length,
+      motions: motions.length,
       featured: FEATURED_PRESETS.length,
       impeccableCommands: IMPECCABLE_COMMANDS.length,
       workbenchKB: Number((fs.statSync(STUDIO_PATHS.workbenchHtml).size / 1024).toFixed(1)),

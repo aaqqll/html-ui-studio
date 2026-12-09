@@ -1,11 +1,12 @@
 # HTML UI Studio
 
-面向 **Google Antigravity（AGY）** 与 **DeepSeek Harness（DSH）** 的一站式前端 / HTML 页面设计增强插件，将 4 套实用前端设计能力整合在同一个交互面板与总控技能（`/html-ui-studio`）中：
+面向 **Google Antigravity（AGY）** 与 **DeepSeek Harness（DSH）** 的一站式前端 / HTML 页面设计增强插件，将 5 套实用前端设计能力整合在同一个交互面板、右下角悬浮小窗与总控技能（`/html-ui-studio`）中：
 
 1. **84 套大厂 `DESIGN.md` 设计皮肤库**（来自 `VoltAgent/awesome-design-md`）：置顶 8 套阅读/文档精选（`claude`、`mintlify`、`notion`、`linear.app`、`stripe`、`vercel`、`oura`、`apple`），支持色卡圆点、关键词搜索、分类筛选与详情预览。
-2. **Impeccable v4.12.1 设计精修与 AI 味检测**：内置完整剧本（`craft-floor.md`、`mode-read.md`、`critique`、`polish`、`typeset`、`layout`、`adapt`、`harden`、`audit` 等 24 条指令）及 Windows 本地检测引擎启动器。
-3. **Chrome DevTools MCP 浏览器视觉体检**：支持桌面端（`1440×900`）与手机端（`390×844`）、浅色/深色双主题截图、横向溢出检测与控制台错误检查。
-4. **Vercel Web Design Guidelines 体验终审**：离线内置 100+ 条交互、焦点态、对比度与无障碍审查清单。
+2. **54 款 UI Moments 动效与微交互图鉴**（来自 `guanmo-ai/ui-moments`，MIT）：包含 36 款零依赖原生 HTML/CSS/JS 交互控件（墨滴开关、刻度旋钮、翻页标签、复制按钮、点赞爆发、纸飞机发送、下载进度环、划线清单、果冻方块、融合水滴等，含阻尼弹簧与手势物理工具）+ 18 款纯 CSS 加载动效（支持面板内实时动效预览与一键复制代码）。
+3. **Impeccable v4.12.1 设计精修与 AI 味检测**：内置完整剧本（`craft-floor.md`、`mode-read.md`、`critique`、`polish`、`typeset`、`layout`、`adapt`、`harden`、`audit` 等 24 条指令）及 Windows 本地检测引擎启动器。
+4. **Chrome DevTools MCP 浏览器视觉体检**：支持桌面端（`1440×900`）与手机端（`390×844`）、浅色/深色双主题截图、横向溢出检测与控制台错误检查。
+5. **Vercel Web Design Guidelines 体验终审**：离线内置 100+ 条交互、焦点态、对比度与无障碍审查清单。
 
 ---
 
@@ -75,7 +76,7 @@ html-ui-studio/
 ├── dist/workbench.html        # 预打包交互面板 HTML
 ├── assets/logo.svg            # 插件图标
 ├── scripts/                   # 依赖自检启动器 & 安装/卸载脚本
-├── skills/html-ui-studio/     # SKILL.md + 84 套设计皮肤 + Impeccable + Vercel 指南
+├── skills/html-ui-studio/     # SKILL.md + 84 套设计皮肤 + 54 款 UI Moments 动效 + Impeccable + Vercel 指南
 └── test/smoke.mjs             # 冒烟校验脚本
 ```
 
